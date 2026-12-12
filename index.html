@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joseph Linares · Portfolio</title>
+<meta name="description" content="Joseph Linares, founder of Dominares: six iPhone apps on the App Store, an AI phone and chat assistant, business tools, and an open-source classroom tool.">
+<style>
+:root{
+  --bg:#f6f7fb; --card:#ffffff; --ink:#131a2b; --soft:#56607a; --line:#dfe3ee;
+  --navy:#16284d; --accent:#2f5bd8; --accent-soft:#e8eefc; --chip:#eef1f8;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0c1222; --card:#141c31; --ink:#eef1f9; --soft:#a3adc6; --line:#26314d;
+         --navy:#0a1020; --accent:#7ea2ff; --accent-soft:#1b2747; --chip:#1b2540; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header.hero{background:linear-gradient(160deg,#16284d 0%,#0d1730 70%);color:#fff;padding:64px 0 56px}
+.hero .eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:#aebfe8;margin:0 0 10px}
+.hero h1{font-size:clamp(38px,7vw,64px);line-height:1.05;margin:0 0 16px;letter-spacing:-.02em}
+.hero p.lead{font-size:clamp(18px,2.4vw,22px);max-width:720px;color:#dbe4fa;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:12px 18px;border-radius:12px;font-weight:600;font-size:16px}
+.btn.primary{background:#fff;color:#16284d}
+.btn.ghost{border:1px solid rgba(255,255,255,.35);color:#fff}
+.btn:hover{text-decoration:none;opacity:.92}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:38px}
+.fact{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px}
+.fact b{display:block;font-size:30px;line-height:1.1}
+.fact span{font-size:14px;color:#c4d1f2}
+nav.jump{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.jump .wrap{display:flex;gap:20px;overflow-x:auto;padding-top:12px;padding-bottom:12px;font-size:15px;white-space:nowrap}
+nav.jump a{color:var(--soft);font-weight:600}
+section{padding:54px 0 8px}
+h2{font-size:clamp(26px,4vw,34px);letter-spacing:-.01em;margin:0 0 6px}
+.sub{color:var(--soft);margin:0 0 26px;max-width:720px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:0 0 26px;
+  display:grid;grid-template-columns:1.05fr 1fr}
+.case:nth-of-type(even) .shot{order:2}
+.case .shot{background:var(--accent-soft);display:flex;align-items:center;justify-content:center;gap:14px;padding:22px;min-height:260px}
+.case .shot img{max-width:100%;max-height:420px;border-radius:12px;box-shadow:0 10px 30px rgba(10,20,50,.22);display:block}
+.case .shot img.phone{max-height:400px;max-width:42%;border-radius:22px}
+.case .shot img.desk{max-width:100%}
+.case .shot.duo{position:relative;justify-content:flex-start;min-height:320px;padding:26px 26px 40px}
+.case .shot.duo img.desk{max-width:86%}
+.case .shot.duo img.phone{position:absolute;right:24px;bottom:20px;height:66%;max-height:380px;width:auto;max-width:none;border-radius:18px}
+.case .body{padding:28px}
+.tag{display:inline-block;background:var(--chip);color:var(--soft);font-size:13px;font-weight:600;border-radius:999px;padding:4px 11px;margin:0 6px 6px 0}
+.case h3{font-size:26px;margin:8px 0 6px;letter-spacing:-.01em}
+.case p{margin:0 0 12px}
+.case dl{margin:0 0 14px}
+.case dt{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);font-weight:700;margin-top:12px}
+.case dd{margin:2px 0 0}
+.links a{display:inline-block;margin:4px 14px 0 0;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.tile .pic{aspect-ratio:16/10;background:var(--accent-soft);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.tile .pic img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.tile .pic.store img{width:auto;height:100%;object-fit:contain;padding:10px 0}
+.tile .pic.none{font-weight:700;color:var(--accent);font-size:20px;letter-spacing:.02em;padding:0 14px;text-align:center}
+.tile .t{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
+.tile h3{margin:6px 0 6px;font-size:20px}
+.tile p{margin:0 0 12px;font-size:15.5px;color:var(--ink)}
+.tile .links{margin-top:auto;font-size:15px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.how h3{margin:0 0 6px;font-size:18px}
+.how p{margin:0;font-size:15.5px;color:var(--soft)}
+.exp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+.exp h3{margin:0;font-size:20px}
+.exp .when{color:var(--soft);font-size:15px;margin:2px 0 10px}
+.exp ul{margin:0;padding-left:20px}
+.exp li{margin:4px 0}
+footer{margin-top:60px;background:var(--navy);color:#dbe4fa;padding:44px 0}
+footer h2{color:#fff}
+footer a{color:#fff;font-weight:600}
+footer .small{font-size:14px;color:#9fb0d8;margin-top:22px}
+@media (max-width:860px){
+  .case{grid-template-columns:1fr}
+  .case:nth-of-type(even) .shot{order:0}
+  .grid,.how{grid-template-columns:1fr 1fr}
+  .facts{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .grid,.how{grid-template-columns:1fr}
+  header.hero{padding:44px 0 40px}
+  .case .body{padding:22px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Portfolio · San Diego, California</p>
+    <h1>Joseph Linares</h1>
+    <p class="lead">I ran statewide field operations and public communications for three years. In 2026 I founded Dominares and started shipping software: road-trip guides, an AI phone assistant, business tools, and an open-source tool for teachers.</p>
+    <div class="btns">
+      <a class="btn primary" href="#work">See the work</a>
+      <a class="btn ghost" href="resume.pdf">Résumé (PDF)</a>
+      <a class="btn ghost" href="mailto:josephlinares02@gmail.com">Email me</a>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>6</b><span>iPhone apps live on Apple's App Store</span></div>
+      <div class="fact"><b>11</b><span>live websites and web apps</span></div>
+      <div class="fact"><b>1</b><span>open-source project with a public demo</span></div>
+      <div class="fact"><b>3+ yrs</b><span>statewide operations and communications</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="jump"><div class="wrap">
+  <a href="#work">Featured work</a>
+  <a href="#more">All projects</a>
+  <a href="#how">How I work</a>
+  <a href="#experience">Experience</a>
+  <a href="#contact">Contact</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="work">
+  <h2>Featured work</h2>
+  <p class="sub">Four projects that show the range: a consumer iPhone app, an AI product for businesses, a register for small shops, and a free tool for classrooms. Every picture here is a real screen from the live product.</p>
+
+  <article class="case">
+    <div class="shot duo">
+      <img class="phone" src="shots/i5-buddy-store.jpg" alt="I-5 Buddy on iPhone, from its App Store page" onerror="this.remove()">
+      <img class="desk" src="shots/i5-buddy-desktop.png" alt="I-5 Buddy running in a web browser" onerror="this.remove()">
+    </div>
+    <div class="body">
+      <span class="tag">iPhone</span><span class="tag">Apple Watch</span><span class="tag">Web</span><span class="tag">GPS + voice</span>
+      <h3>I-5 Buddy</h3>
+      <p>A talking guide for the long drive on California's Interstate 5. It follows the trip by GPS and tells you about what you are passing: farm towns, rivers, history and where to stop.</p>
+      <dl>
+        <dt>The problem</dt><dd>Hundreds of miles of I-5 look empty from the driver's seat, and nobody should be reading a phone at 70 mph.</dd>
+        <dt>What I did</dt><dd>Designed and built the web app and the iPhone app with AI coding tools, chose a natural-sounding voice, wrote and fact-checked the stories against sources, added Spanish trip guides, and took it through Apple's review to the App Store.</dd>
+      </dl>
+      <div class="links">
+        <a href="https://apps.apple.com/us/app/i-5-buddy-road-trip-guide/id6834991531">App Store</a>
+        <a href="https://i5.dominares.org">Open the web app</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="shot duo">
+      <img class="desk" src="shots/lina-desktop.png" alt="The Lina Systems website" onerror="this.remove()">
+      <img class="phone" src="shots/lina-phone.png" alt="Lina on a phone" onerror="this.remove()">
+    </div>
+    <div class="body">
+      <span class="tag">AI assistant</span><span class="tag">Phone + website chat</span><span class="tag">Subscriptions</span>
+      <h3>Lina</h3>
+      <p>An assistant that answers phone calls and website chats for small businesses, using information the business controls.</p>
+      <dl>
+        <dt>The problem</dt><dd>Small businesses miss calls and messages when everyone is busy, and a missed call is often a lost customer.</dd>
+        <dt>What I did</dt><dd>Built the platform with AI coding tools: the phone and chat assistant, a console where staff update what Lina knows and take over a live chat, sign-up, Stripe subscriptions, setup guides, hosting and backups.</dd>
+      </dl>
+      <div class="links"><a href="https://linasystems.org">linasystems.org</a></div>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="shot duo">
+      <img class="phone" src="shots/simple-pos-phone.png" alt="The Dominares register on a phone" onerror="this.remove()">
+      <img class="desk" src="shots/simple-pos-desktop.png" alt="The Dominares register in a browser" onerror="this.remove()">
+    </div>
+    <div class="body">
+      <span class="tag">Point of sale</span><span class="tag">Web</span><span class="tag">Small business</span>
+      <h3>Dominares POS</h3>
+      <p>A simple register that runs in a browser on a phone, tablet or computer: add items, ring up a sale, keep the day's totals.</p>
+      <dl>
+        <dt>The problem</dt><dd>A food stand or small shop does not need a costly terminal and a long contract to take an order and total a sale.</dd>
+        <dt>What I did</dt><dd>Built two versions with AI coding tools: a restaurant register and a simpler one that keeps its data on the device. Wrote the tests and the release steps so each update can be rolled back.</dd>
+      </dl>
+      <div class="links"><a href="https://simplepos.dominares.org">Try the register</a></div>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="shot">
+      <img class="desk" src="shots/copytrap-desktop.png" alt="The CopyTrap live demo: a quiz on the left, the teacher's panel on the right" onerror="this.remove()">
+    </div>
+    <div class="body">
+      <span class="tag">Open source</span><span class="tag">Education</span><span class="tag">Python + browser extension</span>
+      <h3>CopyTrap</h3>
+      <p>When a student copies a quiz question to paste into an AI chatbot, the paste is a look-alike question the teacher approved. The AI answers the wrong question, and the teacher sees who copied.</p>
+      <dl>
+        <dt>The problem</dt><dd>Teachers cannot tell who is pasting quiz questions into AI, and "AI detectors" guess and accuse the wrong students.</dd>
+        <dt>What I did</dt><dd>Came up with the idea, then led the build: the quiz page, the teacher's dashboard, a Chrome extension for Canvas quizzes, tests in a real browser, and a plain list of what it cannot do. Released it free on GitHub with a demo anyone can try.</dd>
+      </dl>
+      <div class="links">
+        <a href="https://copytrap.dominares.org">Live demo</a>
+        <a href="https://github.com/sugplu/copytrap">Source on GitHub</a>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section id="more">
+  <h2>All projects</h2>
+  <p class="sub">The rest of the range. Each link opens the real thing.</p>
+  <div class="grid">
+
+    <div class="tile">
+      <div class="pic"><img src="shots/vegas-buddy-desktop.png" alt="Vegas Buddy" onerror="this.parentNode.className='pic none';this.parentNode.textContent='Vegas Buddy'"></div>
+      <div class="t"><div><span class="tag">iPhone</span><span class="tag">Web</span></div>
+        <h3>Vegas Buddy</h3>
+        <p>A talking guide for the I-15 drive from San Diego and Los Angeles to Las Vegas. Every landmark story, road stretch and trivia question was checked against sources.</p>
+        <div class="links"><a href="https://apps.apple.com/us/app/vegas-buddy-i-15-road-guide/id6841833735">App Store</a><a href="https://vegas.dominares.org">Web app</a></div></div>
+    </div>
+
+    <div class="tile">
+      <div class="pic"><img src="shots/map-room-desktop.png" alt="Map Room" onerror="this.parentNode.className='pic none';this.parentNode.textContent='Map Room'"></div>
+      <div class="t"><div><span class="tag">iPhone</span><span class="tag">Web</span><span class="tag">Public data</span></div>
+        <h3>Map Room</h3>
+        <p>Finds the public maps for a place (zoning, parcels, flood zones and more) by asking public map services what they hold, and puts them in one list.</p>
+        <div class="links"><a href="https://apps.apple.com/us/app/map-room-public-maps/id6841803378">App Store</a><a href="https://sugplu.github.io/map-room/">Web app</a></div></div>
+    </div>
+
+    <div class="tile">
+      <div class="pic"><img src="shots/invoicer-desktop.png" alt="Invoicer" onerror="this.parentNode.className='pic none';this.parentNode.textContent='Invoicer'"></div>
+      <div class="t"><div><span class="tag">iPhone</span><span class="tag">Web</span><span class="tag">Business</span></div>
+        <h3>Invoicer</h3>
+        <p>The invoice book for route sellers. Scan a barcode and the product lands on the invoice. Handles returns, store prices, signatures and statements. Built for a real candy route.</p>
+        <div class="links"><a href="https://apps.apple.com/us/app/invoicer-route-sales-invoices/id6836929335">App Store</a><a href="https://invoices.dominares.org">Web app</a></div></div>
+    </div>
+
+    <div class="tile">
+      <div class="pic"><img src="shots/viralcut-desktop.png" alt="Viralcut" onerror="this.parentNode.className='pic none';this.parentNode.textContent='Viralcut'"></div>
+      <div class="t"><div><span class="tag">iPhone</span><span class="tag">Web</span><span class="tag">Video</span></div>
+        <h3>Viralcut</h3>
+        <p>Turns photos and clips into a vertical video cut to a trending format. The video is made on the phone, so the clips never leave it.</p>
+        <div class="links"><a href="https://apps.apple.com/us/app/viralcut-trend-video-maker/id6836944783">App Store</a><a href="https://viral.dominares.org">Web app</a></div></div>
+    </div>
+
+    <div class="tile">
+      <div class="pic store"><img src="shots/email-filter-store.jpg" alt="EmA.i.l Filter" onerror="this.parentNode.className='pic none';this.parentNode.textContent='EmA.i.l Filter'"></div>
+      <div class="t"><div><span class="tag">iPhone</span><span class="tag">Email</span></div>
+        <h3>EmA.i.l Filter</h3>
+        <p>Keeps the boss's direct asks at the top of your mail and moves the FYIs and forwards out of the way.</p>
+        <div class="links"><a href="https://apps.apple.com/us/app/ema-i-l-filter/id6843830502">App Store</a></div></div>
+    </div>
+
+    <div class="tile">
+      <div class="pic"><img src="shots/private-search-desktop.png" alt="Dominares Private Search" onerror="this.parentNode.className='pic none';this.parentNode.textContent='Private Search'"></div>
+      <div class="t"><div><span class="tag">iPhone · in Apple review</span><span class="tag">Privacy</span></div>
+        <h3>Private Search</h3>
+        <p>An iPhone app for web search that keeps no record of what you look for: no account, no ads, no trackers. Its site explains how it works.</p>
+        <div class="links"><a href="https://search.dominares.org">search.dominares.org</a></div></div>
+    </div>
+
+    <div class="tile">
+      <div class="pic"><img src="shots/domi-desktop.png" alt="Domi" onerror="this.parentNode.className='pic none';this.parentNode.textContent='Domi'"></div>
+      <div class="t"><div><span class="tag">Web</span><span class="tag">AI helper</span></div>
+        <h3>Domi</h3>
+        <p>A public AI helper that searches the web before it answers and runs on open models.</p>
+        <div class="links"><a href="https://domi.dominares.org">domi.dominares.org</a></div></div>
+    </div>
+
+    <div class="tile">
+      <div class="pic"><img src="shots/dominares-desktop.png" alt="The Dominares store" onerror="this.parentNode.className='pic none';this.parentNode.textContent='Dominares'"></div>
+      <div class="t"><div><span class="tag">Online store</span><span class="tag">Stripe</span></div>
+        <h3>Dominares store</h3>
+        <p>The company site and store for small software tools. Checkout runs on Stripe and each purchase is delivered automatically.</p>
+        <div class="links"><a href="https://dominares.org">dominares.org</a></div></div>
+    </div>
+
+    <div class="tile">
+      <div class="pic none">Reform California</div>
+      <div class="t"><div><span class="tag">Internal tools</span><span class="tag">2026</span></div>
+        <h3>Staff inbox and public chatbot</h3>
+        <p>Built for Reform California while I was Senior Political Director: a public chatbot and a shared staff inbox where reply drafts went to Outlook and text messaging for a person to approve before sending.</p>
+        <div class="links"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section id="how">
+  <h2>How I work</h2>
+  <p class="sub">I am not a classically trained engineer, and I say so. I direct AI coding tools the way I directed field teams: clear goals, checks, and nothing ships on trust.</p>
+  <div class="how">
+    <div><h3>Built with AI coding tools</h3><p>I plan the product, direct tools such as Claude Code and Codex to write the code, and review what comes back on a real screen before it goes out.</p></div>
+    <div><h3>Checked before it ships</h3><p>Automated tests, real-browser checks, and facts checked against sources. Vegas Buddy's 149 landmark stories were all reviewed before release.</p></div>
+    <div><h3>Finished, not just started</h3><p>I take things the whole way: Apple review, store pages, privacy pages, billing, customer setup guides, hosting and backups.</p></div>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <p class="sub">The work before the software, and alongside it.</p>
+  <div class="exp">
+    <h3>Reform California · Senior Political Director</h3>
+    <p class="when">May 2023 – September 2026 · promoted from Field Manager</p>
+    <ul>
+      <li>Managed public inquiries by email, phone and text, and trained the staff who answered them.</li>
+      <li>Set field targets for regional directors across California.</li>
+      <li>Managed coastal field operations and helped organize the statewide Barbeque, Beer &amp; Ballots tour.</li>
+      <li>Managed candidate endorsements and wrote procedures for volunteer intake and canvassing.</li>
+    </ul>
+  </div>
+  <div class="exp" style="margin-top:18px">
+    <h3>San Diego Republican Central Committee · District 3 Caucus Vice Chair</h3>
+    <p class="when">Vice Chair since August 2026 · member since November 2024</p>
+    <ul><li>Organize district events, prepare agendas and minutes, and write reports for the Executive Committee.</li></ul>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p><a href="mailto:josephlinares02@gmail.com">josephlinares02@gmail.com</a> · San Diego, California</p>
+    <p><a href="resume.pdf">Download my résumé (PDF)</a> · <a href="https://apps.apple.com/us/developer/joseph-linares/id6834991833">My apps on the App Store</a> · <a href="https://github.com/sugplu">GitHub</a> · <a href="https://dominares.org">dominares.org</a></p>
+    <p class="small">Every link on this page was checked on December 11, 2026.</p>
+  </div>
+</footer>
+
+</body>
+</html>
