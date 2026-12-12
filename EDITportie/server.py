@@ -16,9 +16,7 @@ import subprocess
 import tempfile
 import threading
 import time
-from urllib.error import URLError
 from urllib.parse import urlsplit
-from urllib.request import Request, urlopen
 import webbrowser
 
 EDITOR = Path(__file__).resolve().parent
@@ -277,12 +275,16 @@ def publish(payload):
     while time.monotonic() < until:
         try:
             for url, data in wanted.items():
-                with urlopen(Request(url, headers={"Cache-Control":"no-cache"}), timeout=7) as response:
-                    if response.read() != data:
-                        break
+                response = subprocess.run(
+                    ["curl", "--fail", "--silent", "--location", "--max-time", "7",
+                     "-H", "Cache-Control: no-cache", url],
+                    capture_output=True, timeout=9,
+                )
+                if response.returncode or response.stdout != data:
+                    break
             else:
                 return {"verified":True, "url":LIVE}
-        except (URLError, TimeoutError):
+        except (OSError, subprocess.TimeoutExpired):
             pass
         time.sleep(4)
     return {"verified":False, "url":LIVE}
