@@ -215,7 +215,7 @@ h2{font:600 clamp(30px,5.5vw,77px)/1.06 var(--display);letter-spacing:-.048em;ma
 .say .w{transition:opacity .5s var(--ease)}
 .js .say .w{opacity:.68}
 .js .say .w.lit{opacity:1}
-.toolkit{margin:0 0 48px;border-block:1px solid var(--line);padding:21px 0 19px}
+.toolkit{margin:48px 0 0;border-block:1px solid var(--line);padding:21px 0 19px}
 .toolkit h3{font:600 clamp(20px,2.1vw,28px)/1.15 var(--display);letter-spacing:-.025em;margin:0 0 23px}
 .tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,42px)}
 .tool-group{position:relative;padding:13px 0 10px;border-top:1px solid var(--gold-line)}
@@ -645,7 +645,13 @@ html:has(#viewer[open]){overflow:hidden;scrollbar-gutter:stable}
 
 <section id="how" data-entry="right">
   <div class="head rv"><h2 tabindex="-1">How I work</h2></div>
-  <p class="say" id="say">I write, review and debug code with AI coding tools, then test the result myself.</p>
+  <p class="say" id="say">I decide what to build, write the code, and take it through release.</p>
+  <ol class="rows">
+    <li class="rv"><span class="mono">Plan</span><h3>Design the workflow</h3><p>I start with a real job someone needs to do. For Invoicer, I designed the flow around scanning a product, setting a quantity, and getting the invoice signed on the route.</p></li>
+    <li class="rv"><span class="mono">Code</span><h3>Write and debug</h3><p>I write code in Swift, JavaScript and Python. I use AI coding tools to explore approaches and draft changes. I review the code, make corrections, and decide what goes into the build.</p></li>
+    <li class="rv"><span class="mono">Test</span><h3>Check the actual product</h3><p>I run automated tests and check the workflows in a browser or on a phone. I also check the content against sources. For Vegas Buddy, that included all 149 landmark stories.</p></li>
+    <li class="rv"><span class="mono">Ship</span><h3>Own the release</h3><p>I handle Apple review, hosting, billing, setup guides and backups. After launch, I fix problems and ship updates.</p></li>
+  </ol>
   <div class="toolkit rv" aria-labelledby="toolkit-title">
     <h3 id="toolkit-title">What I build with</h3>
     <div class="tools-grid">
@@ -664,11 +670,6 @@ html:has(#viewer[open]){overflow:hidden;scrollbar-gutter:stable}
     </div>
     <p class="tool-note">I’ve run models locally with Ollama, deployed apps on Cloudflare Workers, and used AWS on earlier projects.</p>
   </div>
-  <ol class="rows">
-    <li class="rv"><span class="mono">Code</span><h3>Languages and platforms</h3><p>I use Swift for Apple platform features, JavaScript and HTML/CSS for web interfaces, and Python for tools like CopyTrap.</p></li>
-    <li class="rv"><span class="mono">Test</span><h3>Checked before it ships</h3><p>Automated tests, real-browser checks, and facts checked against sources. Vegas Buddy's 149 landmark stories were all reviewed before release.</p></li>
-    <li class="rv"><span class="mono">Ship</span><h3>From build to release</h3><p>I take things the whole way: Apple review, store pages, privacy pages, billing, customer setup guides, hosting and backups.</p></li>
-  </ol>
 </section>
 
 
@@ -774,17 +775,13 @@ html:has(#viewer[open]){overflow:hidden;scrollbar-gutter:stable}
 
   const say = document.querySelector('#say');
   const sentence = say.textContent.trim();
-  const spoken = document.createElement('span');
-  spoken.className = 'sr-only';
-  spoken.textContent = sentence;
   const words = sentence.split(/\s+/).map(word => {
     const span = document.createElement('span');
     span.className = 'w';
-    span.setAttribute('aria-hidden', 'true');
     span.textContent = word;
     return span;
   });
-  say.replaceChildren(spoken, ...words.flatMap((word, index) => index ? [' ', word] : [word]));
+  say.replaceChildren(...words.flatMap((word, index) => index ? [' ', word] : [word]));
 
   let activeChapter;
   let litCount = -1;
