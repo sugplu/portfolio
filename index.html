@@ -215,6 +215,17 @@ h2{font:600 clamp(30px,5.5vw,77px)/1.06 var(--display);letter-spacing:-.048em;ma
 .say .w{transition:opacity .5s var(--ease)}
 .js .say .w{opacity:.68}
 .js .say .w.lit{opacity:1}
+.toolkit{margin:0 0 48px;border-block:1px solid var(--line);padding:21px 0 19px}
+.toolkit h3{font:600 clamp(20px,2.1vw,28px)/1.15 var(--display);letter-spacing:-.025em;margin:0 0 23px}
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,42px)}
+.tool-group{position:relative;padding:13px 0 10px;border-top:1px solid var(--gold-line)}
+.tool-group::before{content:"";position:absolute;inset:-1px 0 auto;height:1px;background:linear-gradient(90deg,var(--amber),transparent 75%);transform-origin:left}
+.js .tool-group.in::before{animation:tool-line .85s var(--ease) both}
+@keyframes tool-line{from{transform:scaleX(.12);opacity:.5}to{transform:none;opacity:1}}
+.tool-group h4{margin:0;color:var(--amber);font:500 11px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.tool-group p{margin:7px 0 0;font-weight:600;color:var(--ink);line-height:1.4}
+.tool-note{color:var(--dim);font-size:15px;margin:12px 0 0}
+@media (max-width:650px){.tools-grid{grid-template-columns:1fr;gap:5px}}
 .rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .rows li{display:grid;grid-template-columns:70px 1fr 1.5fr;gap:18px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .rows h3{margin:0;font:600 18px/1.2 var(--display);letter-spacing:-.02em}
@@ -367,7 +378,7 @@ html:has(#viewer[open]){overflow:hidden;scrollbar-gutter:stable}
     <li><a href="#experience">Reform</a></li>
     <li><a href="#lab">Side projects</a></li>
     <li><a href="#more">All projects</a></li>
-    <li><a href="#how">Process</a></li>
+    <li><a href="#how">Toolkit &amp; process</a></li>
     <li><a href="#contact">Contact</a></li>
   </ol>
   <span class="track" aria-hidden="true"></span>
@@ -634,7 +645,25 @@ html:has(#viewer[open]){overflow:hidden;scrollbar-gutter:stable}
 
 <section id="how" data-entry="right">
   <div class="head rv"><h2 tabindex="-1">How I work</h2></div>
-  <p class="say" id="say">I write, review and debug code. I use Claude Code and Codex throughout the build, then test the result myself.</p>
+  <p class="say" id="say">I write, review and debug code with AI coding tools, then test the result myself.</p>
+  <div class="toolkit rv" aria-labelledby="toolkit-title">
+    <h3 id="toolkit-title">What I build with</h3>
+    <div class="tools-grid">
+      <div class="tool-group rv" data-entry="left">
+        <h4>Languages</h4>
+        <p>Swift · JavaScript · Python · HTML/CSS</p>
+      </div>
+      <div class="tool-group rv" data-entry="lift">
+        <h4>AI coding tools</h4>
+        <p>Claude Code · Codex · Cursor · Google Antigravity</p>
+      </div>
+      <div class="tool-group rv" data-entry="right">
+        <h4>Local AI and cloud</h4>
+        <p>Ollama · Cloudflare Workers · AWS</p>
+      </div>
+    </div>
+    <p class="tool-note">I’ve run models locally with Ollama, deployed apps on Cloudflare Workers, and used AWS on earlier projects.</p>
+  </div>
   <ol class="rows">
     <li class="rv"><span class="mono">Code</span><h3>Languages and platforms</h3><p>I use Swift for Apple platform features, JavaScript and HTML/CSS for web interfaces, and Python for tools like CopyTrap.</p></li>
     <li class="rv"><span class="mono">Test</span><h3>Checked before it ships</h3><p>Automated tests, real-browser checks, and facts checked against sources. Vegas Buddy's 149 landmark stories were all reviewed before release.</p></li>
