@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Joseph Linares · Portfolio</title>
 <meta name="theme-color" content="#090a0c">
-<meta name="description" content="Joseph Linares, software developer and founder of Dominares. I build iPhone apps, web software and open-source tools with Swift, JavaScript and Python.">
+<meta name="description" content="Joseph Linares, software developer and founder of Dominares. Six iPhone apps on the App Store and 11 live websites, built with Swift, JavaScript and Python and taken through release.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -178,6 +178,8 @@ h2{font:600 clamp(30px,5.5vw,77px)/1.06 var(--display);letter-spacing:-.048em;ma
 .stop dl{margin:0 0 22px;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;border-top:1px solid var(--line);padding-top:16px}
 .stop dt{font:500 11px/1.9 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 .stop dd{margin:0;font-size:15.5px;color:#c3c9d6}
+.stop dl+dl{margin-top:-6px}
+.stop dt{white-space:nowrap}
 .links{display:flex;flex-wrap:wrap;gap:8px 24px}
 .lk{position:relative;font:500 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:4px 0}
 .lk::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--amber);transform-origin:100% 50%;transition:transform .5s var(--ease)}
@@ -249,6 +251,17 @@ h2{font:600 clamp(30px,5.5vw,77px)/1.06 var(--display);letter-spacing:-.048em;ma
 .rows li{display:grid;grid-template-columns:70px 1fr 1.5fr;gap:18px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .rows h3{margin:0;font:600 18px/1.2 var(--display);letter-spacing:-.02em}
 .rows p{margin:0;color:#c3c9d6}
+/* why hire me: the same hairline rows, with the claim large enough to scan */
+.reasons li{grid-template-columns:70px minmax(0,1fr) minmax(0,1.35fr);padding:30px 0;position:relative}
+.reasons li::before{content:"";position:absolute;top:-1px;left:0;width:70px;height:1px;background:var(--amber);transform-origin:left}
+.js .reasons li.in::before{animation:tool-line .85s var(--ease) both}
+.reasons .mono{color:var(--amber)}
+.reasons h3{font-size:clamp(19px,2vw,27px);line-height:1.18;text-wrap:balance}
+.reasons p+p{margin-top:10px}
+.reasons .links{margin-top:14px}
+.ask{margin:34px 0 0;color:#c4c2c3;max-width:38em}
+.brand-stage p+p{margin-top:12px}
+.contact-note{color:#c4c2c3;max-width:34em;margin:0 0 26px}
 
 /* experience */
 .job{display:grid;grid-template-columns:270px 1fr;gap:28px;padding:28px 0;border-top:1px solid var(--line)}
@@ -310,6 +323,12 @@ html:has(#viewer[open]){overflow:hidden;scrollbar-gutter:stable}
   .grid{grid-template-columns:1fr 1fr}
   .rows li{grid-template-columns:44px 1fr}
   .rows p{grid-column:2}
+  .reasons li{grid-template-columns:44px minmax(0,1fr);padding:24px 0}
+  .stop dl{grid-template-columns:1fr;gap:3px 0}
+  .stop dd{margin-bottom:11px}
+  .stop dt{color:var(--amber)}
+  .reasons li::before{width:44px}
+  .reasons .links{grid-column:2}
   .job{grid-template-columns:1fr;gap:8px}
 }
 @media (max-width:650px){
@@ -356,9 +375,10 @@ html:has(#viewer[open]){overflow:hidden;scrollbar-gutter:stable}
       <p class="mono">Software Developer · Founder, Dominares</p>
       <h1 class="hero-name">Joseph Linares</h1>
       <p class="hero-statement" aria-label="I code software."><span class="ln" aria-hidden="true">I code</span> <span class="ln ln2" aria-hidden="true">software.</span></p>
-      <p class="lead">I build iPhone apps and web software with Swift, JavaScript and Python. I use AI coding tools, review the code, test on real screens and take products through release.</p>
+      <p class="lead">I build iPhone apps and web software with Swift, JavaScript and Python, and I take them all the way to release. I use AI coding tools, review the code, test on real screens, and keep the hosting, billing and backups running after launch.</p>
       <div class="btns">
         <a class="btn go" href="#work">See what I built <span aria-hidden="true">↓</span></a>
+        <a class="btn" href="#why">Why hire me</a>
         <a class="btn" href="resume.pdf">Résumé (PDF)</a>
       </div>
     </div>
@@ -392,6 +412,7 @@ html:has(#viewer[open]){overflow:hidden;scrollbar-gutter:stable}
 
 <nav class="route" aria-label="Portfolio sections">
   <ol>
+    <li><a href="#why">Why hire me</a></li>
     <li><a href="#work">Featured work</a></li>
     <li><a href="#dominares">Dominares</a></li>
     <li><a href="#experience">Reform</a></li>
@@ -405,10 +426,25 @@ html:has(#viewer[open]){overflow:hidden;scrollbar-gutter:stable}
 
 <main class="wrap">
 
+<section id="why" data-entry="lift">
+  <div class="head rv">
+    <h2 tabindex="-1">Why hire me</h2>
+    <p>Five reasons. Each one points to something you can open and check.</p>
+  </div>
+  <ol class="rows reasons">
+    <li class="rv"><span class="mono">01</span><h3>I finish what I start.</h3><p>Six of my iPhone apps passed Apple review and are on the App Store. The first went live on November 15, 2026. The sixth went live on December 7. Eleven websites and web apps are online too. Every one is linked on this page, so you can open it and try it.</p></li>
+    <li class="rv"><span class="mono">02</span><h3>I own the whole product.</h3><p>I decide what to build, write the code, test it and release it. Then I keep it running. Lina runs as three services and a Postgres database that I host on Railway. My store takes a Stripe payment and delivers the purchase with nobody touching it. When something breaks, I am the one who fixes it.</p></li>
+    <li class="rv"><span class="mono">03</span><h3>I check my work.</h3><p>Lina's code has more than 1,700 test files, and a deploy waits until the checks pass. I-5 Buddy's tests replay four simulated 797-mile drives and record every line the app would speak. Its 377 landmark stories were fact-checked one stretch of road at a time, with each change and its source written down.</p></li>
+    <li class="rv"><span class="mono">04</span><h3>I use AI coding tools, and I say so.</h3><p>I build with Claude Code, Codex and Cursor. I choose the approach, review the code, make corrections and decide what goes into the build. That is how I shipped this much in 2026. You get someone who is fast with these tools and still tests the result on a real screen.</p></li>
+    <li class="rv"><span class="mono">05</span><h3>I have led people and answered to the public.</h3><p>I spent more than three years at Reform California and was promoted from Field Manager to Senior Political Director. I managed public inquiries by email, phone and text, trained the staff who answered them, and set field targets for regional directors across the state. I bring the same habits to software: clear procedures and follow-through.</p></li>
+  </ol>
+  <div class="links ask rv"><a class="lk" href="resume.pdf">Read the one-page résumé<span aria-hidden="true">↗</span></a><a class="lk" href="mailto:josephlinares02@gmail.com">Email me<span aria-hidden="true">↗</span></a></div>
+</section>
+
 <section id="work" data-entry="left">
   <div class="head rv">
     <h2 tabindex="-1">Featured work</h2>
-    <p>Select any product screen to see it full size.</p>
+    <p>Four products I built and run. Each one says why it exists, what I did, how it works and how I know it works. Select any screen to see it full size.</p>
   </div>
 
   <article class="stop" data-entry="left">
@@ -428,6 +464,9 @@ html:has(#viewer[open]){overflow:hidden;scrollbar-gutter:stable}
       <dl>
         <dt>Why</dt><dd>Small businesses miss calls and messages when everyone is busy, and a missed call is often a lost customer.</dd>
         <dt>My part</dt><dd>I built the phone and chat flows, the staff console, and Stripe subscriptions with AI coding tools. Staff can update what Lina knows or take over a chat. I also handle hosting and backups.</dd>
+        <dt>How it works</dt><dd>A caller reaches Lina through Twilio and a website visitor reaches it through chat. Both answer from a knowledge base the business edits, and a correction shows up in the next answer. When a person is needed, the server hands the chat to staff, and staff can hand it back.</dd>
+        <dt>Built in</dt><dd>Every call opens by telling the caller they are talking to an AI. That sentence is fixed in the code, so the model cannot skip it.</dd>
+        <dt>Kept running</dt><dd>Three services and a Postgres database on Railway. A push goes live only after the automated checks pass. I found that the host's own backups had stopped while every screen still said "backed up", so I wrote a nightly job that takes a backup and rehearses restoring it.</dd>
       </dl>
       <div class="links"><a class="lk" href="https://linasystems.org">linasystems.org<span>↗</span></a></div>
     </div>
@@ -450,6 +489,9 @@ html:has(#viewer[open]){overflow:hidden;scrollbar-gutter:stable}
       <dl>
         <dt>Why</dt><dd>Hundreds of miles of I-5 look empty from the driver's seat, and nobody should be reading a phone at 70 mph.</dd>
         <dt>My part</dt><dd>I coded the web and iPhone apps with AI coding tools, integrating GPS and voice. I wrote and checked the stories, added Spanish trip guides, and took the app through Apple review.</dd>
+        <dt>What's in it</dt><dd>All 797 miles of I-5 in California, from the Mexican border to the Oregon line. 377 landmark stories in English and Spanish, each with a version for kids. 101 trivia questions and the 21 California missions.</dd>
+        <dt>How it works</dt><dd>The app snaps each GPS reading to a mile on the highway. It works out which way you are driving by comparing your heading with the direction of the road. It speaks up about two miles before a landmark and says which side it is on. Jumps from tunnels and lost signal are ignored, so it does not narrate a place you are not near.</dd>
+        <dt>How I tested it</dt><dd>The tests run in a silent browser with a fake voice that records what would be said. They cover the hard cases: road splits, U-turns at rest areas, a two-hour stop, lost signal and a restart in the middle of a drive. Four full simulated drives are saved line by line for review.</dd>
       </dl>
       <div class="links">
         <a class="lk" href="https://apps.apple.com/us/app/i-5-buddy-road-trip-guide/id6834991531">App Store<span>↗</span></a>
@@ -475,6 +517,9 @@ html:has(#viewer[open]){overflow:hidden;scrollbar-gutter:stable}
       <dl>
         <dt>Why</dt><dd>A food stand or small shop does not need a costly terminal and a long contract to take an order and total a sale.</dd>
         <dt>My part</dt><dd>Built two versions with AI coding tools: a restaurant register and a simpler one that keeps its data on the device. Wrote the tests and the release steps so each update can be rolled back.</dd>
+        <dt>Simple version</dt><dd>No account and no server. Sales stay on the device, it works offline, and it runs in English and Spanish. Money is stored as whole cents so totals do not drift.</dd>
+        <dt>Restaurant version</dt><dd>Tables and seats, kitchen tickets, split checks and staff roles with a PIN for shared tablets. If two tablets change the same check, the older edit is rejected so it cannot overwrite the newer one.</dd>
+        <dt>How I tested it</dt><dd>The restaurant register's checks include a simulation of 30 service days, card failures, and a payment whose confirmation gets lost on the way back. The release script refuses uncommitted code and prints the command to roll back.</dd>
       </dl>
       <div class="links"><a class="lk" href="https://simplepos.dominares.org">Try the register<span>↗</span></a></div>
     </div>
@@ -496,6 +541,9 @@ html:has(#viewer[open]){overflow:hidden;scrollbar-gutter:stable}
       <dl>
         <dt>Why</dt><dd>Teachers cannot tell who is pasting quiz questions into AI, and "AI detectors" guess and accuse the wrong students.</dd>
         <dt>My part</dt><dd>I built the quiz, teacher dashboard and Chrome extension with AI coding tools. I tested the workflow in a browser and published the Python and JavaScript source with a live demo.</dd>
+        <dt>How it works</dt><dd>The swap happens when the student copies. Each student gets the same decoy every time, chosen by hashing the quiz, question and student IDs, and different students get different decoys. That makes a matching wrong answer hard to explain as a lucky guess. A trap only counts on a question the student copied.</dd>
+        <dt>Fits a school</dt><dd>Quizzes import from Canvas QTI files or a spreadsheet. A Chrome extension covers Canvas quizzes. The server uses only Python's standard library, so there are no packages to install and nothing is sent anywhere.</dd>
+        <dt>Read the code</dt><dd>The function that picks the decoy is at the top of this page. You can step through it there and open the same lines on GitHub.</dd>
       </dl>
       <div class="links">
         <a class="lk" href="https://copytrap.dominares.org">Live demo<span>↗</span></a>
@@ -518,6 +566,8 @@ html:has(#viewer[open]){overflow:hidden;scrollbar-gutter:stable}
     <div class="rv" data-entry="left">
       <h3>The store</h3>
       <p>I built the storefront for my software tools. It uses Stripe for checkout and delivers purchases automatically.</p>
+      <p>The catalog has 38 developer tools. Each purchase is a single Stripe checkout. When the payment clears, the store invites the buyer to that tool's private GitHub repository. A full refund takes back access to that tool and no other.</p>
+      <p>It runs on Cloudflare Workers. I try each change on a staging copy first, and a daily check confirms the live store still works.</p>
       <div class="links"><a class="lk" href="https://dominares.org">Visit Dominares<span>↗</span></a><a class="lk" href="#work">Explore the products<span>↓</span></a></div>
     </div>
   </div>
@@ -527,15 +577,16 @@ html:has(#viewer[open]){overflow:hidden;scrollbar-gutter:stable}
   <div class="head rv">
     <span class="mono">Statewide operations · Public communications</span>
     <h2 tabindex="-1">Reform California</h2>
+    <p>More than three years in statewide operations. I ran the public inbox, trained staff and wrote procedures other people could follow. In 2026 I also built software for the staff who answered the public.</p>
   </div>
   <div class="job rv">
     <p class="mono" style="margin:6px 0 0">May 2023 – September 2026<br>Promoted from Field Manager</p>
     <div>
       <h3>Senior Political Director</h3>
       <ul>
-        <li>Managed public inquiries by email, phone and text, and trained the staff who answered them.</li>
+        <li>Managed public inquiries by email, phone and text. Trained the staff who answered them, scheduled inbox coverage and followed up on delayed replies.</li>
         <li>Set field targets for regional directors across California.</li>
-        <li>Managed coastal field operations and helped organize the statewide Barbeque, Beer &amp; Ballots tour.</li>
+        <li>Managed coastal field operations and helped organize the statewide Barbeque, Beer &amp; Ballots tour, coordinating venues and volunteers.</li>
         <li>Managed candidate endorsements and wrote procedures for volunteer intake and canvassing.</li>
       </ul>
     </div>
@@ -599,49 +650,49 @@ html:has(#viewer[open]){overflow:hidden;scrollbar-gutter:stable}
     <div class="tile rv" data-cat="iphone web">
       <div class="pic"><img data-zoom loading="lazy" src="shots/vegas-buddy-desktop.png" alt="Vegas Buddy"></div>
       <div class="t"><p class="meta">iPhone / Web</p><h3>Vegas Buddy</h3>
-        <p>A talking guide for the I-15 drive from San Diego and Los Angeles to Las Vegas. Every landmark story, road stretch and trivia question was checked against sources.</p>
+        <p>A talking guide for the I-15 drive from San Diego and Los Angeles to Las Vegas. It covers about 333 miles with 149 landmark stories. Every landmark story, road stretch and trivia question was checked against sources.</p>
         <div class="links"><a class="lk" href="https://apps.apple.com/us/app/vegas-buddy-i-15-road-guide/id6841833735">App Store<span>↗</span></a><a class="lk" href="https://vegas.dominares.org">Web app<span>↗</span></a></div></div>
     </div>
 
     <div class="tile rv" style="--d:.08s" data-cat="iphone web">
       <div class="pic"><img data-zoom loading="lazy" src="shots/map-room-desktop.png" alt="Map Room"></div>
       <div class="t"><p class="meta">iPhone / Web / Public data</p><h3>Map Room</h3>
-        <p>Finds the public maps for a place (zoning, parcels, flood zones and more) by asking public map services what they hold, and puts them in one list.</p>
+        <p>Finds the public maps for a place (zoning, parcels, flood zones and more) by asking public map services what they hold, and puts them in one list. It covers the United States and Puerto Rico, and includes historic Sanborn fire insurance maps from the Library of Congress.</p>
         <div class="links"><a class="lk" href="https://apps.apple.com/us/app/map-room-public-maps/id6841803378">App Store<span>↗</span></a><a class="lk" href="https://sugplu.github.io/map-room/">Web app<span>↗</span></a></div></div>
     </div>
 
     <div class="tile rv" style="--d:.16s" data-cat="iphone web business">
       <div class="pic"><img data-zoom loading="lazy" src="shots/invoicer-desktop.png" alt="Invoicer"></div>
       <div class="t"><p class="meta">iPhone / Web / Business</p><h3>Invoicer</h3>
-        <p>The invoice book for route sellers. Scan a barcode and the product lands on the invoice. Handles returns, store prices, signatures and statements. Built for a real candy route.</p>
+        <p>The invoice book for route sellers. Scan a barcode and the product lands on the invoice. Handles returns, store prices, signatures and statements. Built for a real candy route. Different scanners read the same barcode in different ways, so I normalize every code before looking it up. Backups are encrypted on the device before they upload.</p>
         <div class="links"><a class="lk" href="https://apps.apple.com/us/app/invoicer-route-sales-invoices/id6836929335">App Store<span>↗</span></a><a class="lk" href="https://invoices.dominares.org">Web app<span>↗</span></a></div></div>
     </div>
 
     <div class="tile rv" data-cat="iphone web">
       <div class="pic"><img data-zoom loading="lazy" src="shots/viralcut-desktop.png" alt="Viralcut"></div>
       <div class="t"><p class="meta">iPhone / Web / Video</p><h3>Viralcut</h3>
-        <p>Turns photos and clips into a vertical video cut to a trending format. The video is made on the phone, so the clips never leave it.</p>
+        <p>Turns photos and clips into a vertical video cut to a trending format. The video is made on the phone, so the clips never leave it. There are 18 trend formats to pick from, and the cuts land on the beat.</p>
         <div class="links"><a class="lk" href="https://apps.apple.com/us/app/viralcut-trend-video-maker/id6836944783">App Store<span>↗</span></a><a class="lk" href="https://viral.dominares.org">Web app<span>↗</span></a></div></div>
     </div>
 
     <div class="tile rv" style="--d:.08s" data-cat="iphone">
       <div class="pic tall"><img data-zoom loading="lazy" src="shots/email-filter-store.jpg" alt="EmA.i.l Filter"></div>
       <div class="t"><p class="meta">iPhone / Email</p><h3>EmA.i.l Filter</h3>
-        <p>Keeps the boss's direct asks at the top of your mail and moves the FYIs and forwards out of the way.</p>
+        <p>Keeps the boss's direct asks at the top of your mail and moves the FYIs and forwards out of the way. The sorting happens on the phone. Your mail never goes to a Dominares server.</p>
         <div class="links"><a class="lk" href="https://apps.apple.com/us/app/ema-i-l-filter/id6843830502">App Store<span>↗</span></a></div></div>
     </div>
 
     <div class="tile rv" style="--d:.16s" data-cat="iphone">
       <div class="pic"><img data-zoom loading="lazy" src="shots/private-search-desktop.png" alt="Dominares Private Search"></div>
       <div class="t"><p class="meta">iPhone · in Apple review / Privacy</p><h3>Private Search</h3>
-        <p>An iPhone app for web search that keeps no record of what you look for: no account, no ads, no trackers. Its site explains how it works.</p>
+        <p>An iPhone app for web search that keeps no record of what you look for: no account, no ads, no trackers. Searches are passed along by my server, so the search index never sees the person asking. Its site explains how it works.</p>
         <div class="links"><a class="lk" href="https://search.dominares.org">search.dominares.org<span>↗</span></a></div></div>
     </div>
 
     <div class="tile rv" data-cat="web ai">
       <div class="pic"><img data-zoom loading="lazy" src="shots/domi-desktop.png" alt="Domi"></div>
       <div class="t"><p class="meta">Web / AI helper</p><h3>Domi</h3>
-        <p>A public AI helper that searches the web before it answers and runs on open models.</p>
+        <p>A public AI helper that searches the web before it answers and runs on open models. A safety model reads each answer before it is shown.</p>
         <div class="links"><a class="lk" href="https://domi.dominares.org">domi.dominares.org<span>↗</span></a></div></div>
     </div>
 
@@ -750,6 +801,7 @@ html:has(#viewer[open]){overflow:hidden;scrollbar-gutter:stable}
 <footer id="contact" class="wrap" data-entry="lift">
   <h2 class="rv" tabindex="-1">Contact</h2>
   <p class="mono">San Diego, California</p>
+  <p class="contact-note rv">Hiring a developer? Email me. I will walk you through any project on this page and show you the code behind it.</p>
   <a class="mail rv" href="mailto:josephlinares02@gmail.com">josephlinares02@gmail.com</a>
   <div class="links rv">
     <a class="lk" href="resume.pdf">Résumé (PDF)<span>↗</span></a>

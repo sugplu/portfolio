@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 import re
 import secrets
+import shutil
 import subprocess
 import tempfile
 import threading
@@ -34,7 +35,7 @@ FORMATTED_PHONE = re.compile(r"(?<!\d)\(?\d{3}\)?[ .-]+\d{3}[ .-]+\d{4}(?!\d)")
 LOCK = threading.Lock()
 TOKEN = secrets.token_urlsafe(32)
 GROUPS = {
-    "work": "Featured work", "dominares": "Dominares", "experience": "Reform and experience",
+    "why": "Why hire me", "work": "Featured work", "dominares": "Dominares", "experience": "Reform and experience",
     "lab": "Side projects", "more": "Project index", "how": "How I work",
 }
 
@@ -166,6 +167,7 @@ def checked_run(args, cwd, failure, timeout=90):
 def staged_resume(builder, folder):
     (folder / "Portfolio").mkdir()
     (folder / "build_resume.py").write_text(builder)
+    shutil.copytree(RESUME / "fonts", folder / "fonts")  # the résumé PDF embeds these
     checked_run(
         ["uv", "run", "--python", "3.12", "--with", "python-docx", "--with", "reportlab",
          "--with", "pymupdf", "python", "build_resume.py"], folder,
