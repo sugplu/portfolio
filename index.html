@@ -215,6 +215,25 @@ h2{font:600 clamp(30px,5.5vw,77px)/1.06 var(--display);letter-spacing:-.048em;ma
 .say .w{transition:opacity .5s var(--ease)}
 .js .say .w{opacity:.68}
 .js .say .w.lit{opacity:1}
+.engineering{margin-top:clamp(48px,7vw,96px)}
+.engineering-heading{max-width:49rem;margin-bottom:25px}
+.engineering h3{font:600 clamp(24px,3.25vw,44px)/1.13 var(--display);letter-spacing:-.03em;margin:0 0 14px}
+.engineering p,.extracted dd,.catalog-list dd{color:#c5c1bc;margin:0}
+.release-path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(17px,3vw,38px)}
+.release-path article{position:relative;padding-top:18px;border-top:1px solid var(--gold-line)}
+.release-path article::before{content:"";position:absolute;top:-1px;left:0;width:32%;height:1px;background:var(--amber);transform-origin:left}
+.js .release-path article.in::before{animation:tool-line .85s var(--ease) both}
+.release-path h4{color:var(--amber);font:600 clamp(17px,1.6vw,23px)/1.2 var(--body);margin:0 0 10px}
+.release-path .links{margin-top:10px}
+.engineering .lk{font:600 14px/1.4 var(--body);letter-spacing:0;text-transform:none}
+.extracted,.catalog-list{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,52px)}
+.extracted div,.catalog-list div{border-top:1px solid var(--line);padding:13px 0}
+.extracted dt,.catalog-list dt{color:var(--ink);font-weight:600;margin:0 0 6px}
+.catalog-details{border-block:1px solid var(--line);margin-top:20px;padding:0 0 13px}
+.catalog-details summary{color:var(--amber);cursor:pointer;font-weight:600;padding:14px 0 1px}
+.catalog-details[open] summary{padding-bottom:12px}
+.catalog-details .links{margin-top:8px}
+@media(max-width:760px){.release-path{grid-template-columns:1fr}.extracted,.catalog-list{grid-template-columns:1fr}}
 .toolkit{margin:48px 0 0;border-block:1px solid var(--line);padding:21px 0 19px}
 .toolkit h3{font:600 clamp(20px,2.1vw,28px)/1.15 var(--display);letter-spacing:-.025em;margin:0 0 23px}
 .tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,42px)}
@@ -652,6 +671,58 @@ html:has(#viewer[open]){overflow:hidden;scrollbar-gutter:stable}
     <li class="rv"><span class="mono">Test</span><h3>Check the actual product</h3><p>I run automated tests and check the workflows in a browser or on a phone. I also check the content against sources. For Vegas Buddy, that included all 149 landmark stories.</p></li>
     <li class="rv"><span class="mono">Ship</span><h3>Own the release</h3><p>I handle Apple review, hosting, billing, setup guides and backups. After launch, I fix problems and ship updates.</p></li>
   </ol>
+  <div class="engineering" aria-labelledby="release-title">
+    <div class="engineering-heading rv">
+      <h3 id="release-title">From GitHub to production</h3>
+      <p>I keep the source in Git, review changes on branches, and use GitHub Actions to run checks. After a deploy, I compare the running build with the commit I shipped and try the workflow on the live site.</p>
+    </div>
+    <div class="release-path">
+      <article class="rv" data-entry="left">
+        <h4>GitHub</h4>
+        <p>I use commits and pull requests to review changes, keep versioned releases, and trace a live issue back to the change that introduced it. CopyTrap has public source and release downloads. This portfolio publishes through GitHub Pages.</p>
+        <div class="links"><a class="lk" href="https://github.com/sugplu/copytrap/releases">CopyTrap releases<span aria-hidden="true">↗</span></a><a class="lk" href="https://github.com/sugplu/portfolio/tree/main/EDITportie">Portfolio editor source<span aria-hidden="true">↗</span></a></div>
+      </article>
+      <article class="rv" data-entry="lift">
+        <h4>Railway</h4>
+        <p>I host Lina on Railway. Its web, AI, and phone services deploy separately, with a dedicated Postgres database that keeps track of customer accounts and plans. Twilio connects the phone service to callers. Staff can take over a live chat in Lina’s console.</p>
+        <div class="links"><a class="lk" href="https://linasystems.org/">Lina Systems<span aria-hidden="true">↗</span></a></div>
+      </article>
+      <article class="rv" data-entry="right">
+        <h4>Cloudflare Workers</h4>
+        <p>I run the Dominares Tools store and web apps like I-5 Buddy on Workers. I test the store changes in staging, verify the build in production, and check the workflows a release touches.</p>
+        <div class="links"><a class="lk" href="https://dominares.org/tools">Live tools catalog<span aria-hidden="true">↗</span></a></div>
+      </article>
+    </div>
+  </div>
+
+  <div class="engineering" aria-labelledby="extraction-title">
+    <div class="engineering-heading rv">
+      <h3 id="extraction-title">Tools I made reusable</h3>
+      <p>When a feature can solve the same problem in another app, I pull it into its own package with tests, documentation, and a demo. Dominares Tools has 38 products. Customers check out with Stripe and get an invitation to the tool’s private GitHub repository.</p>
+    </div>
+    <dl class="extracted rv">
+      <div><dt><a class="lk" href="https://dominares.org/tools/chatbaton">chatbaton<span aria-hidden="true">↗</span></a></dt><dd>I extracted Lina’s live handoff so another app can let a staff member take over a chat and hand it back.</dd></div>
+      <div><dt><a class="lk" href="https://dominares.org/tools/releasetrail">releasetrail<span aria-hidden="true">↗</span></a></dt><dd>I packaged a release workflow that records which change was approved, verifies the deploy, and supports rollback.</dd></div>
+      <div><dt><a class="lk" href="https://dominares.org/tools/shortgate">shortgate<span aria-hidden="true">↗</span></a></dt><dd>I packaged test selection and parallel runs for Python projects so changes can get feedback faster.</dd></div>
+      <div><dt><a class="lk" href="https://dominares.org/tools/dumpdrill">dumpdrill<span aria-hidden="true">↗</span></a></dt><dd>I made a tool that restores a backup in a separate environment so I can check that the data actually comes back.</dd></div>
+      <div><dt><a class="lk" href="https://dominares.org/tools/fieldskills">fieldskills<span aria-hidden="true">↗</span></a></dt><dd>I turned eight workflows I use, including App Store uploads and quiet browser testing, into reusable Claude Code skills.</dd></div>
+    </dl>
+    <details class="catalog-details rv">
+      <summary>See all 38 tools</summary>
+      <dl class="catalog-list">
+        <div><dt>Web and documents</dt><dd>crawl · pagepatch · pdfedit · chatperch · vanityhost · blockflyer</dd></div>
+        <div><dt>Testing and code health</dt><dd>falsify · deadroutes · prodwalk · knobspec · cleanfork · releasetrail · shortgate</dd></div>
+        <div><dt>AI quality and safety</dt><dd>canary · answergrade · truthpatch · botcandor · briefbook · proposeapply</dd></div>
+        <div><dt>AI cost and reliability</dt><dd>llmledger · callrelay · lifeskiff · holdfirst</dd></div>
+        <div><dt>Email and messaging</dt><dd>inbound · cleartosend · replysplit · gatedraft · chatbaton · hookout · replyneed · pingrules</dd></div>
+        <div><dt>Backends and data</dt><dd>statepath · notehaul · dumpdrill</dd></div>
+        <div><dt>Security and hardening</dt><dd>asgiwarden · uploadwarden · whoanddo</dd></div>
+        <div><dt>Agent skills</dt><dd>fieldskills</dd></div>
+      </dl>
+      <div class="links"><a class="lk" href="https://dominares.org/tools">Browse Dominares Tools<span aria-hidden="true">↗</span></a></div>
+    </details>
+  </div>
+
   <div class="toolkit rv" aria-labelledby="toolkit-title">
     <h3 id="toolkit-title">What I build with</h3>
     <div class="tools-grid">
