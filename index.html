@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Joseph Linares · Portfolio</title>
-<meta name="description" content="Joseph Linares, founder of Dominares: six iPhone apps on the App Store, an AI phone and chat assistant, business tools, and an open-source classroom tool.">
-<script>document.documentElement.classList.add('js')</script>
+<meta name="theme-color" content="#090a0c">
+<meta name="description" content="Joseph Linares, software developer and founder of Dominares. I build iPhone apps, web software and open-source tools with Swift, JavaScript and Python.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -14,95 +14,160 @@
    mile-marker numbering, sodium-amber signal colour, instrument-panel labels. */
 :root{
   color-scheme:dark;
-  --bg:#06080c; --panel:#0c1017; --line:#1c2330; --ink:#eef1f6; --dim:#8a93a6;
-  --amber:#ffb224; --ice:#86d8ff;
+  --bg:#090a0c; --panel:#101114; --line:#292a2e; --ink:#f3f0eb; --dim:#a6a6ab;
+  --amber:#ecb46d; --gold-line:#66513b;
   --display:"Unbounded","Arial Black",system-ui,sans-serif;
   --body:"Instrument Sans",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   --ease:cubic-bezier(.16,1,.3,1);
-  --p:0; --gx:50vw; --gy:20vh;
+  --p:0;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
-  background:
-    linear-gradient(to right,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/88px 88px,
-    linear-gradient(to bottom,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/88px 88px;
-  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 20%,transparent 75%);
-          mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 20%,transparent 75%)}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(520px circle at var(--gx) var(--gy),rgba(255,178,36,.075),transparent 65%),
-             radial-gradient(900px circle at 85% -10%,rgba(70,120,255,.12),transparent 60%)}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 img{max-width:100%;display:block}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-.mono{font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.wrap{width:min(100%,1360px);margin-inline:auto;padding-inline:clamp(20px,5vw,76px)}
+.mono{font:500 11px/1.55 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--dim)}
 
 /* top strip */
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
-.top .mark{font:800 15px var(--display);letter-spacing:.04em;text-decoration:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:68px;padding:12px 0}
+.top .mark{font:600 16px var(--display);letter-spacing:.02em;text-decoration:none}
 .top .mark i{color:var(--amber);font-style:normal}
 .top .here b{color:var(--ink);font-weight:500}
-.top .here .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amber);margin-right:8px;box-shadow:0 0 0 0 rgba(255,178,36,.6);animation:ping 2.4s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 9px rgba(255,178,36,0)}100%{box-shadow:0 0 0 0 rgba(255,178,36,0)}}
+.top .lk{font:600 14px var(--body);letter-spacing:0;text-transform:none}
+.top .lk::after{background:var(--line)}
+.top .lk:hover::after{transform:none;background:var(--amber)}
+.top .here .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--amber);margin-right:8px}
+header .top{border-bottom:1px solid var(--line)}
+header.wrap,main.wrap{overflow-x:clip}
+.skip.lk{position:fixed;top:10px;left:12px;transform:translateY(-150%);background:var(--bg);z-index:30}
+.skip:focus{transform:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* hero */
-.hero{padding:7vh 0 64px}
-.hero h1{font:800 clamp(46px,12.2vw,158px)/.92 var(--display);letter-spacing:-.035em;margin:18px 0 34px;text-transform:uppercase}
-.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
-.hero h1 .ln2{color:rgba(238,241,246,.17);padding-left:.9em}
-.hero h1 .ch{display:inline-block}
-.js .hero h1 .ch{transform:translateY(112%) rotate(6deg);animation:rise 1.1s var(--ease) forwards;animation-delay:calc(var(--i)*38ms + 120ms)}
-@keyframes rise{to{transform:none}}
-.lead{font-size:clamp(18px,2.1vw,23px);line-height:1.5;max-width:38em;color:#cfd5e1;margin:0 0 30px}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{position:relative;overflow:hidden;display:inline-block;padding:14px 22px;border:1px solid var(--line);border-radius:999px;
-  font:500 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;isolation:isolate;transition:color .35s,border-color .35s}
-.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--amber);transform:translateY(101%);transition:transform .5s var(--ease)}
-.btn:hover{color:#0a0a0a;border-color:var(--amber)}
-.btn:hover::before{transform:none}
-.btn.go{background:var(--ink);color:#0a0a0a;border-color:var(--ink)}
-.tele{display:grid;grid-template-columns:repeat(4,1fr);margin:62px 0 0;border-top:1px solid var(--line)}
-.tele div{padding:20px 18px 0 0}
-.tele div+div{padding-left:18px;border-left:1px solid var(--line)}
-.tele b{display:block;font:600 clamp(28px,3.6vw,44px)/1 var(--display);margin-bottom:10px;font-variant-numeric:tabular-nums}
-.tele span{font-size:14.5px;color:var(--dim);line-height:1.4;display:block}
+/* Opening scene */
+.hero{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:clamp(24px,5vw,68px);padding:clamp(50px,10vh,115px) 0 clamp(44px,7vh,78px)}
+.hero-copy{position:relative;z-index:1;min-width:0}
+.hero-copy>.mono{display:flex;align-items:center;gap:12px;color:var(--amber)}
+.hero-copy>.mono::before{content:"";width:24px;height:1px;background:currentColor;flex:none}
+.hero h1{font:600 clamp(43px,5.5vw,82px)/1.03 var(--display);letter-spacing:-.025em;margin:24px 0 26px}
+.hero h1 .ln{display:block;overflow:hidden;padding:0 .08em .13em 0}
+.hero h1 .ln2{color:#dedad1}
+.hero h1 .word,.hero h1 .ch{display:inline-block}
+.hero h1 .word{white-space:nowrap}
+.js .hero h1 .ch{animation:rise .9s var(--ease) both;animation-delay:calc(var(--i)*30ms)}
+@keyframes rise{from{transform:translateY(110%) rotate(9deg)}to{transform:none}}
+.lead{font-size:clamp(17px,1.5vw,21px);line-height:1.56;max-width:28em;color:#c4c2c3;margin:0 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:12px 17px;min-height:46px;border:1px solid #424145;border-radius:5px;font:600 14px var(--body);text-decoration:none;transition:transform .4s var(--ease)}
+.btn:hover{border-color:var(--amber);color:var(--amber);transform:translateY(-2px)}
+.btn.go{background:var(--amber);color:#14100a;border-color:var(--amber)}
+.btn.go:hover{background:var(--ink);border-color:var(--ink)}
+.developer-proof{margin:0;min-width:0;position:relative;isolation:isolate;background:var(--panel);border:1px solid #474039;border-radius:12px;box-shadow:0 20px 64px #0009}
+.developer-proof::before,.developer-proof::after{content:"";position:absolute;pointer-events:none;z-index:-2}
+.developer-proof::before{inset:-12% -13%;background:radial-gradient(ellipse at 76% 49%,#a7733530,transparent 66%)}
+.developer-proof::after{inset:-5% -11%;border:1px solid #9f71452e;border-radius:50%;transform:rotate(-21deg) scaleY(.77)}
+.developer-proof figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);border-radius:12px 12px 0 0;background:#161619;font:600 14px var(--body)}
+.code-file{color:var(--dim);font:400 11px var(--mono)}
+.developer-proof .lk{font:600 12px var(--body);letter-spacing:0;text-transform:none}
+.developer-proof pre{padding:12px 0;margin:0;color:#f3eee6;font:400 clamp(10px,1.02vw,13px)/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;background:#101114}
+.developer-proof code{font:inherit}
+.developer-proof code b{font-weight:500;color:var(--amber)}
+.code-line{display:block;position:relative;padding:0 12px 0 16px;isolation:isolate}
+.code-comment{color:var(--dim)}
+.code-line::before{position:absolute;inset:0;content:"";z-index:-1;border-left:2px solid var(--amber);background:linear-gradient(90deg,#bd81382b,#bd813808);opacity:0;transform:translateX(-4px);transition:opacity .38s var(--ease),transform .38s var(--ease)}
+.code-line.trace-active::before{opacity:1;transform:none}
+.trace{border-top:1px solid var(--line);background:#161619}
+.trace-buttons{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.trace-buttons::after{content:"";position:absolute;bottom:-1px;left:0;width:33.333%;height:2px;background:var(--amber);transform:translateX(calc(var(--step,0)*100%));transition:transform .52s var(--ease);pointer-events:none}
+.trace-buttons button{min-height:42px;background:none;border:0;color:var(--dim);padding:6px 4px;font:600 12px/1.2 var(--body);cursor:pointer}
+.trace-buttons button:hover,.trace-buttons button[aria-pressed="true"]{color:var(--ink)}
+.trace-buttons button:focus-visible{outline-offset:-3px}
+.trace-note{min-height:2.85em;margin:0;padding:7px 16px;color:#d4cec4;font:500 13px/1.45 var(--body)}
+.proof-output{position:relative;isolation:isolate;overflow:hidden;border-top:1px solid var(--line);border-radius:0 0 11px 11px}
+.proof-output img{width:100%;aspect-ratio:3.6/1;object-fit:cover;object-position:50% 24%;transition:transform .8s var(--ease)}
+.proof-output:hover img{transform:scale(1.035)}
+.proof-output .lk{position:absolute;right:8px;bottom:8px;background:#141517;color:var(--ink);padding:7px 10px;border:1px solid #565049;border-radius:4px;box-shadow:0 3px 12px #0003}
+.proof-output .lk::after{display:none}
+.proof-output .lk:hover{color:var(--amber);border-color:var(--amber)}
+.js .developer-proof{animation:proof-in 1s var(--ease) both}
+@keyframes proof-in{from{opacity:0;transform:translate(24px,35px) scale(.97)}to{opacity:1;transform:none}}
+.tele{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 20px;border-block:1px solid var(--line)}
+.tele div{display:flex;align-items:baseline;gap:12px;padding:16px 14px 16px 0}
+.tele div+div{padding-left:18px}
+.tele b{display:block;white-space:nowrap;font:600 clamp(18px,2vw,30px)/1 var(--display);letter-spacing:-.045em}
+.tele span{font-size:13px;color:var(--dim);line-height:1.35;display:block}
 
-/* section nav: route rail on wide screens, sticky strip on small */
-nav.route{position:sticky;top:0;z-index:20;background:rgba(6,8,12,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav.route ol{list-style:none;margin:0 auto;padding:13px 24px;max-width:1120px;display:flex;gap:22px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
-nav.route a{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--dim);transition:color .3s}
-nav.route a b{font-weight:500;color:inherit;margin-right:6px;opacity:.6}
-nav.route a.on,nav.route a:hover{color:var(--amber)}
-nav.route .track{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--amber);transform-origin:0 50%;transform:scaleX(var(--p))}
-@media (min-width:1500px){
-  nav.route{position:fixed;left:34px;top:50%;transform:translateY(-50%);background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding-left:18px}
-  nav.route ol{display:grid;gap:26px;padding:6px 0;overflow:visible}
-  nav.route::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line)}
-  nav.route .track{left:-1px;right:auto;top:0;bottom:0;width:3px;height:auto;border-radius:3px;transform-origin:50% 0;transform:scaleY(var(--p));box-shadow:0 0 14px rgba(255,178,36,.7)}
-  nav.route a{display:block;transition:color .3s,transform .5s var(--ease)}
-  nav.route a.on{transform:translateX(8px)}
+/* Route and chapters */
+nav.route{position:sticky;top:0;z-index:20;background:#101114f2;border-block:1px solid var(--line)}
+nav.route ol{list-style:none;width:min(100%,1360px);margin:0 auto;padding:5px clamp(16px,5vw,76px);display:flex;gap:clamp(16px,3vw,38px);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav.route a{display:block;padding:10px 3px;font:600 14px var(--body);letter-spacing:.01em;text-decoration:none;color:var(--dim)}
+nav.route a[aria-current],nav.route a:hover{color:var(--amber)}
+nav.route a:focus-visible{outline-offset:-2px}
+nav.route .track{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--amber);transform-origin:left;transform:scaleX(var(--p))}
+section,footer{scroll-margin-top:48px}
+section{padding:clamp(48px,7.5vw,112px) 0 0}
+section+section{margin-top:clamp(50px,8vw,112px);border-top:1px solid var(--line)}
+.head{display:grid;gap:12px;margin-bottom:clamp(28px,4vw,52px)}
+h2{font:600 clamp(30px,5.5vw,77px)/1.06 var(--display);letter-spacing:-.048em;margin:0;overflow-wrap:anywhere}
+.head p{color:#b9c0ce;max-width:38em;margin:0}
+.head .mono{color:var(--amber)}
+.case,.brand-stage,.side-projects{display:grid;gap:clamp(25px,5vw,72px);grid-template-columns:1fr 1fr;align-items:center}
+.case{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border-block:1px solid var(--line);padding:clamp(28px,5vw,60px) 0}
+.case h3,.brand-stage h3,.side-projects h3{font:600 clamp(23px,3.4vw,46px)/1.12 var(--display);letter-spacing:-.025em;margin:0}
+.case p,.brand-stage p,.side-projects p{color:#c3c9d6;margin:12px 0}
+.case .mono,.side-projects .mono{color:var(--amber);margin:0 0 10px}
+.flow{position:relative;margin:0;padding:0;list-style:none;border-left:1px solid var(--gold-line)}
+.flow::before{content:"";position:absolute;inset:0 auto 0 -1px;width:1px;background:var(--amber);transform:scaleY(var(--flow-progress,0));transform-origin:top}
+.flow li{position:relative;padding:9px 0 9px 22px;font:500 12px/1.5 var(--mono);text-transform:uppercase;color:#d5dae4}
+.flow li::before{content:"";position:absolute;left:-4px;top:calc(50% - 3px);width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.flow li::after{content:"";position:absolute;left:-8px;top:calc(50% - 7px);width:15px;height:15px;border-radius:50%;border:1px solid var(--amber);opacity:0;transform:scale(.5);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.flow li.flow-active::after{opacity:1;transform:none}
+@media (min-width:901px){
+  .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border-left:0;border-top:1px solid var(--gold-line)}
+  .flow::before{inset:-1px 0 auto;width:auto;height:1px;transform:scaleX(var(--flow-progress,0));transform-origin:left}
+  .flow li{padding:21px 12px 0 0;font:600 15px/1.3 var(--body);text-transform:none;text-wrap:balance}
+  .flow li::before{left:0;top:-4px}
+  .flow li::after{left:-4px;top:-8px}
 }
+.case+.job{border:0}
+.js .case.in .flow li{animation:flow-in .6s var(--ease) both}
+.js .case.in .flow li:nth-child(2){animation-delay:.1s}
+.js .case.in .flow li:nth-child(3){animation-delay:.2s}
+.js .case.in .flow li:nth-child(4){animation-delay:.3s}
+@keyframes flow-in{from{opacity:.25;transform:translateX(14px)}to{opacity:1;transform:none}}
+.brand-stage{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.brand-stage figure{position:relative;margin:0}
+.brand-stage figure::before{content:"";position:absolute;inset:-14% -10%;z-index:-1;background:radial-gradient(ellipse,#b8874e2b,transparent 67%);pointer-events:none}
+.brand-stage img{transform:translate3d(var(--scene-x,0px),var(--scene-y,0px),0) rotate(var(--scene-roll,0deg));width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;padding:clamp(4px,.5vw,8px);background:#111214;border:1px solid #675c51;border-radius:14px;box-shadow:0 24px 55px #000a}
+.side-projects{align-items:start}
+.side-projects article{border-top:1px solid var(--line);padding-top:24px;min-width:0}
+.relay-path{display:flex;align-items:center;list-style:none;margin:14px 0 20px;padding:0;gap:0}
+.relay-path li{display:flex;align-items:center;gap:8px;white-space:nowrap;font:500 11px var(--mono);color:var(--ink)}
+.relay-path li:not(:last-child){flex:1}
+.relay-path li:not(:last-child)::after{content:"";flex:1;min-width:8px;height:1px;background:var(--gold-line);margin-right:8px}
+.relay-path li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber)}
 
-section{padding:110px 0 0;scroll-margin-top:30px}
-.head{display:grid;gap:14px;margin-bottom:54px}
-h2{font:600 clamp(28px,4.6vw,58px)/1.02 var(--display);letter-spacing:-.03em;margin:0;text-wrap:balance}
-.head p{color:var(--dim);max-width:40em;margin:0}
 
 /* featured stops */
-.stop{display:grid;grid-template-columns:1.18fr .82fr;gap:clamp(28px,5vw,72px);align-items:center;padding:0 0 96px}
+.stop{display:grid;grid-template-columns:1.18fr .82fr;gap:clamp(28px,5vw,72px);align-items:center;padding:0 0 clamp(70px,8vw,113px)}
 .stop.flip .stage{order:2}
 .stage{position:relative;aspect-ratio:16/11;perspective:1400px}
 .stage.solo{aspect-ratio:16/10}
+.shot-plane{position:absolute;inset:0;transform-style:preserve-3d;transform:translate3d(var(--scene-x,0px),var(--scene-y,0px),0) rotate(var(--scene-roll,0deg)) scale(var(--scene-scale,1))}
+.stage:focus-within .shot-plane,.brand-stage:focus-within img{transform:none}
+
 .stage .tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(calc(var(--my,0)*-7deg)) rotateY(calc(var(--mx,0)*9deg));transition:transform .7s var(--ease)}
-.stage.live .tilt{transition:transform .12s linear}
-.stage::before{content:"";position:absolute;inset:8% 4% 2%;background:radial-gradient(closest-side,rgba(255,178,36,.16),transparent);filter:blur(34px)}
-.stage img{position:absolute;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 70px rgba(0,0,0,.6);cursor:zoom-in}
-.stage .desk{left:0;top:7%;width:88%;border-radius:12px;transform:translate3d(calc(var(--mx,0)*-10px),calc(var(--my,0)*-8px),0)}
+
+.stage::before,.stage::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.stage::before{inset:-7% -8% -1%;background:radial-gradient(ellipse at 48% 53%,#b780492f,transparent 66%)}
+.stage::after{inset:8% -4% 2%;border:1px solid #b7895644;border-radius:50%;transform:rotate(-13deg) scaleY(.74)}
+.stage.left::after{transform:rotate(13deg) scaleY(.74)}
+.stage img{position:absolute;padding:clamp(3px,.48vw,7px);background:#101114;border:1px solid #6a6259;box-shadow:0 2px 0 #3c3833,0 22px 50px #000a;cursor:zoom-in}
+.stage .desk{left:0;top:7%;width:88%;border-radius:12px;transform:translate3d(calc(var(--mx,0)*-10px + var(--depth,0)*-15px),calc(var(--my,0)*-8px + var(--depth,0)*20px),0)}
 .stage.solo .desk{width:100%;top:0}
-.stage .phone{right:1%;bottom:0;height:88%;width:auto;border-radius:20px;transform:translate3d(calc(var(--mx,0)*18px),calc(var(--my,0)*14px),70px)}
+.stage .phone{right:1%;bottom:0;height:88%;width:auto;border-radius:20px;transform:translate3d(calc(var(--mx,0)*18px + var(--depth,0)*19px),calc(var(--my,0)*14px + var(--depth,0)*-50px),70px)}
 .stage.left .desk{left:auto;right:0}
 .stage.left .phone{right:auto;left:1%}
 .stop .no{font:500 12px var(--mono);letter-spacing:.14em;color:var(--amber)}
@@ -122,23 +187,23 @@ h2{font:600 clamp(28px,4.6vw,58px)/1.02 var(--display);letter-spacing:-.03em;mar
 
 /* all projects */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
-.chip{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);background:none;border:1px solid var(--line);border-radius:999px;padding:9px 15px;cursor:pointer;transition:color .3s,border-color .3s,background .3s}
+.chip{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);background:none;border:1px solid var(--line);border-radius:3px;padding:9px 15px;cursor:pointer}
 .chip:hover{color:var(--ink);border-color:#3a4558}
 .chip[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#0a0a0a}
 .chip sup{font-size:10px;margin-left:5px;opacity:.7}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.tile{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .4s,transform .6s var(--ease)}
+.tile{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden;transition:transform .6s var(--ease)}
 .tile[hidden]{display:none}
 .tile::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .4s;
-  background:radial-gradient(340px circle at var(--tx,50%) var(--ty,0%),rgba(255,178,36,.13),transparent 60%)}
+  background:radial-gradient(340px circle at var(--tx,50%) var(--ty,0%),rgba(236,180,109,.13),transparent 60%)}
 .tile:hover{border-color:#3a4558;transform:translateY(-4px)}
 .tile:hover::after{opacity:1}
 .pic{aspect-ratio:16/10;overflow:hidden;background:#0a0d13;border-bottom:1px solid var(--line)}
 .pic img{width:100%;height:100%;object-fit:cover;object-position:top;cursor:zoom-in;transition:transform 1.2s var(--ease)}
 .tile:hover .pic img{transform:scale(1.05)}
 .pic.tall img{object-fit:contain;padding:12px 0}
-.pic.word{display:grid;place-items:center;font:600 clamp(18px,2vw,24px)/1.1 var(--display);letter-spacing:-.02em;text-align:center;padding:0 18px;color:rgba(238,241,246,.3)}
-.tile .t{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pic.word{display:grid;place-items:center;font:600 clamp(18px,2vw,24px)/1.15 var(--display);letter-spacing:-.035em;text-align:center;padding:0 18px;color:var(--ink);background:radial-gradient(ellipse,#b27c4230,transparent 72%),var(--panel)}
+.tile .t{padding:21px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
 .tile h3{font:600 19px/1.15 var(--display);letter-spacing:-.02em;margin:0}
 .tile .meta{margin:0;font-size:11px}
 .tile p{margin:0 0 6px;font-size:15.5px;color:#c3c9d6}
@@ -146,8 +211,8 @@ h2{font:600 clamp(28px,4.6vw,58px)/1.02 var(--display);letter-spacing:-.03em;mar
 
 /* method */
 .say{font:600 clamp(24px,3.7vw,46px)/1.18 var(--display);letter-spacing:-.03em;margin:0 0 54px;max-width:21em}
-.say .w{transition:opacity .5s,color .5s}
-.js .say .w{opacity:.16}
+.say .w{transition:opacity .5s var(--ease)}
+.js .say .w{opacity:.68}
 .js .say .w.lit{opacity:1}
 .rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .rows li{display:grid;grid-template-columns:70px 1fr 1.5fr;gap:18px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
@@ -156,121 +221,203 @@ h2{font:600 clamp(28px,4.6vw,58px)/1.02 var(--display);letter-spacing:-.03em;mar
 
 /* experience */
 .job{display:grid;grid-template-columns:270px 1fr;gap:28px;padding:28px 0;border-top:1px solid var(--line)}
-.job h3{margin:0 0 4px;font:600 20px/1.2 var(--display);letter-spacing:-.02em}
+.job h3{margin:0 0 9px;font:600 21px/1.25 var(--display);letter-spacing:-.025em}
 .job .role{color:var(--amber);margin:0 0 12px}
 .job ul{margin:0;padding-left:18px;color:#c3c9d6}
-.job li{margin:5px 0}
+.job li{margin:6px 0}
+.job li::marker{color:var(--amber)}
 
 /* contact */
-footer{padding:120px 0 46px}
+footer.wrap{margin-top:clamp(64px,9vw,120px);padding-block:clamp(52px,8vw,100px) 35px}
 .mail{display:inline-block;font:600 clamp(17px,4.3vw,54px)/1.1 var(--display);letter-spacing:-.03em;text-decoration:none;overflow-wrap:anywhere;margin:6px 0 34px;
-  background:linear-gradient(var(--amber),var(--amber)) 0 100%/0 2px no-repeat;transition:background-size .7s var(--ease),color .4s;padding-bottom:8px}
-.mail:hover{background-size:100% 2px;color:var(--amber)}
+  padding-bottom:8px}
+.mail:hover{color:var(--amber)}
 footer .small{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
-/* scroll reveals: only when the script is running */
-.js .rv{opacity:0;transform:translateY(34px);filter:blur(8px);transition:opacity .9s var(--ease),transform 1.1s var(--ease),filter .9s var(--ease);transition-delay:var(--d,0s)}
-.js .rv.in{opacity:1;transform:none;filter:none}
-.js .stage .desk,.js .stage .phone{clip-path:inset(0 100% 0 0 round 12px);transition:clip-path 1.3s var(--ease),transform .7s var(--ease)}
-.js .stage .phone{clip-path:inset(100% 0 0 0 round 20px);transition-delay:.35s,0s}
+/* Each chapter has a direction. Scrolling stays native. */
+[data-entry="left"]{--arrival:translate3d(-52px,0,0);--exit:translateX(24px)}
+[data-entry="right"]{--arrival:translate3d(52px,0,0);--exit:translateX(-24px)}
+[data-entry="diagonal"]{--arrival:translate3d(44px,46px,0) rotate(3deg);--exit:translate(-22px,-22px)}
+[data-entry="arc"]{--arrival:translate3d(25px,36px,0) rotate(-7deg) scale(.95);--exit:scale(1.04)}
+.js .pending{opacity:0;transform:var(--arrival,translate3d(0,30px,0))}
+.js .in{transition:opacity .7s var(--ease),transform .85s var(--ease);transition-delay:var(--d,0s)}
+.js .rv:focus-within,.js .stage:focus-within{opacity:1;transform:none;transition:none}
+.js .stage .desk,.js .stage .phone{transition:clip-path .9s var(--ease)}
+.js .stage.pending .desk{clip-path:inset(0 100% 0 0 round 12px)}
+.js .stage.pending .phone{clip-path:inset(100% 0 0 0 round 20px)}
 .js .stage.in .desk{clip-path:inset(0 0 0 0 round 12px)}
-.js .stage.in .phone{clip-path:inset(0 0 0 0 round 20px)}
-.js .stage.live .desk,.js .stage.live .phone{transition:clip-path 1.3s var(--ease),transform .12s linear}
+.js .stage.in .phone{clip-path:inset(0 0 0 0 round 20px);transition-delay:.15s}
+.js .stage:focus-within img{clip-path:none!important}
 
-/* enlarged screenshot */
-#viewer{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(3,4,7,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:zoom-out;padding:4vh 4vw}
-#viewer[hidden]{display:none}
-#viewer img{max-width:92vw;max-height:88vh;border-radius:14px;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 120px #000}
-#viewer button{position:fixed;top:18px;right:20px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 16px;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
-::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+/* Chapter jumps share a stationary route strip. */
+::view-transition-group(*){animation-duration:.65s;animation-timing-function:var(--ease)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+html[data-jump] ::view-transition-old(root){animation:chapter-out .66s var(--ease) both}
+html[data-jump] ::view-transition-new(root){animation:chapter-in 1.03s var(--ease) both}
+html[data-jump="arc"] ::view-transition-new(root){animation:chapter-iris 1.15s var(--ease) both}
+html[data-jump] nav.route{view-transition-name:route}
+::view-transition-old(route){animation:none;opacity:0}
+::view-transition-new(route){animation:none}
+@keyframes chapter-out{to{opacity:0;transform:var(--jump-exit,translateY(-24px))}}
+@keyframes chapter-in{from{opacity:0;transform:var(--jump-arrival,translateY(42px))}to{opacity:1;transform:none}}
+@keyframes chapter-iris{from{opacity:0;clip-path:circle(0% at 72% 45%);transform:rotate(-8deg) scale(.93)}to{opacity:1;clip-path:circle(110% at 72% 45%);transform:none}}
+
+/* Screenshot viewer */
+img[data-zoom]{cursor:zoom-in}
+img[data-zoom]:focus-visible{outline-offset:-3px}
+#viewer{border:0;background:none;color:var(--ink);padding:clamp(48px,8vh,80px) 4vw 4vh;margin:auto;max-width:none;max-height:none;width:100%;height:100%;cursor:zoom-out}
+#viewer[open]{display:grid;place-items:center}
+#viewer::backdrop{background:#090a0cf5}
+#viewer img{width:auto;height:auto;max-width:100%;max-height:82dvh;object-fit:contain;border-radius:10px;border:1px solid #383e49}
+#viewer button{position:absolute;z-index:1;top:12px;right:15px;background:var(--panel);border:1px solid #3b414c;color:var(--ink);border-radius:3px;padding:10px 16px;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+html:has(#viewer[open]){overflow:hidden;scrollbar-gutter:stable}
+.chips[hidden]{display:none}
 
 @media (max-width:900px){
-  .stop{grid-template-columns:1fr;padding-bottom:72px}
-  .stop.flip .stage{order:0}
+  .stop{grid-template-columns:1fr;padding-bottom:64px}
+  .stop .stage,.stop.flip .stage{order:0}
   .grid{grid-template-columns:1fr 1fr}
-  .tele{grid-template-columns:1fr 1fr}
-  .tele div:nth-child(3){padding-left:0;border-left:0}
-  .tele div:nth-child(n+3){border-top:1px solid var(--line);margin-top:20px}
   .rows li{grid-template-columns:44px 1fr}
   .rows p{grid-column:2}
   .job{grid-template-columns:1fr;gap:8px}
-  section{padding-top:84px}
 }
-@media (max-width:560px){
+@media (max-width:650px){
   body{font-size:16px}
-  .grid{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr;gap:24px;padding-top:40px;padding-bottom:20px}
+  .hero h1{font-size:clamp(38px,10vw,59px);margin-block:15px 18px}
+  .hero-copy>.mono::before{width:14px}
   .top .here{display:none}
-  .hero{padding-top:3vh}
+  .tele{grid-template-columns:1fr 1fr;margin-bottom:22px}
+  .tele div{display:block}
+  .tele b{margin-bottom:5px}
+  .tele div:nth-child(3){padding-left:0}
+  .tele div:nth-child(n+3){border-top:1px solid var(--line)}
+  .case,.brand-stage,.side-projects{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  [data-entry="left"]{--arrival:translateX(-22px)}
+  [data-entry="right"]{--arrival:translateX(22px)}
+  [data-entry="diagonal"]{--arrival:translate(18px,28px) rotate(3deg)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .js .rv,.js .hero h1 .ch{opacity:1;transform:none;filter:none}
+  .js .pending{opacity:1;transform:none}
   .js .stage .desk,.js .stage .phone{clip-path:none}
   .js .say .w{opacity:1}
+  .btn:hover,.tile:hover,.tile:hover .pic img,.proof-output:hover img,.shot-plane,.brand-stage img{transform:none}
+  .stage .desk,.stage .phone{--depth:0;--mx:0;--my:0}
+  .stage .tilt{transform:none}
+  .flow::before,.flow li::after{display:none}
 }
 </style>
 </head>
 <body>
 
-<header class="wrap">
+<a class="skip lk" href="#work">Skip to work</a>
+<header class="wrap" id="top">
   <div class="top">
-    <a class="mark" href="#top" aria-label="Joseph Linares, top of page">JL<i>.</i></a>
+    <a class="mark" href="#top" aria-label="Joseph Linares, top of page">Joseph Linares<i>.</i></a>
     <span class="mono here"><span class="dot"></span>San Diego · 32.72° N 117.16° W · <b id="clock">Pacific time</b></span>
     <span class="links"><a class="lk" href="resume.pdf">Résumé</a><a class="lk" href="mailto:josephlinares02@gmail.com">Email</a></span>
   </div>
-  <div class="hero" id="top">
-    <p class="mono rv">Portfolio · Operations, communications, software</p>
-    <h1 aria-label="Joseph Linares"><span class="ln ln1" aria-hidden="true">Joseph</span><span class="ln ln2" aria-hidden="true">Linares</span></h1>
-    <p class="lead rv" style="--d:.55s">I ran statewide field operations and public communications for three years. In 2026 I founded Dominares and started shipping software: road-trip guides, an AI phone assistant, business tools, and an open-source tool for teachers.</p>
-    <div class="btns rv" style="--d:.7s">
-      <a class="btn go" href="#work">See the work</a>
-      <a class="btn" href="resume.pdf">Résumé (PDF)</a>
-      <a class="btn" href="mailto:josephlinares02@gmail.com">Email me</a>
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="mono">Software Developer · Founder, Dominares</p>
+      <h1 aria-label="I code software."><span class="ln" aria-hidden="true">I code</span><span class="ln ln2" aria-hidden="true">software.</span></h1>
+      <p class="lead">I build iPhone apps and web software with Swift, JavaScript and Python. I use AI coding tools, review the code, test on real screens and take products through release.</p>
+      <div class="btns">
+        <a class="btn go" href="#work">See what I built <span aria-hidden="true">↓</span></a>
+        <a class="btn" href="resume.pdf">Résumé (PDF)</a>
+      </div>
     </div>
-    <div class="tele rv" style="--d:.85s">
-      <div><b>6</b><span>iPhone apps live on Apple's App Store</span></div>
-      <div><b>11</b><span>live websites and web apps</span></div>
-      <div><b>1</b><span>open-source project with a public demo</span></div>
-      <div><b>3+ yrs</b><span>statewide operations and communications</span></div>
-    </div>
+    <figure class="developer-proof">
+      <figcaption>
+        <span>CopyTrap <span class="code-file">· server.py</span></span>
+        <a class="lk" href="https://github.com/sugplu/copytrap/blob/5253523ba0e5d8cf83c3478a5adf44ba675a2b3c/server.py#L291-L301">View source <span aria-hidden="true">↗</span></a>
+      </figcaption>
+      <pre aria-label="Python excerpt from CopyTrap server.py, formatted for display"><code><span class="code-line"><b>def</b> pick_decoy(question, quiz_id, student):</span><span class="code-line code-comment">    # Docstring omitted.</span><span class="code-line" data-trace="rules">    decoys = question.get(&quot;decoys&quot;) or []</span><span class="code-line" data-trace="rules">    <b>if</b> not decoys or question.get(&quot;protect&quot;) is False:</span><span class="code-line" data-trace="rules">        <b>return</b> <b>None</b></span><span class="code-line" data-trace="seed">    seed = hashlib.sha256(</span><span class="code-line" data-trace="seed">        f&quot;{quiz_id}|{question[&#x27;id&#x27;]}|{student}&quot;.encode()</span><span class="code-line" data-trace="seed">    ).digest()</span><span class="code-line" data-trace="choice">    <b>return</b> decoys[seed[0] % len(decoys)]</span></code></pre>
+      <div class="trace" hidden>
+        <div class="trace-buttons" role="group" aria-label="Trace the CopyTrap function">
+          <button type="button" data-step="rules" aria-pressed="true">Check protection</button>
+          <button type="button" data-step="seed" aria-pressed="false">Hash the IDs</button>
+          <button type="button" data-step="choice" aria-pressed="false">Pick a decoy</button>
+        </div>
+        <p class="trace-note" role="status">Skip questions with protection off or no alternate question.</p>
+      </div>
+      <div class="proof-output">
+        <img data-zoom src="shots/copytrap-desktop.png" alt="CopyTrap’s live demo with the quiz and teacher view side by side" fetchpriority="high">
+        <a class="lk" href="https://copytrap.dominares.org">Try the live demo <span aria-hidden="true">↗</span></a>
+      </div>
+    </figure>
+  </div>
+  <div class="tele">
+    <div><b>6</b><span>iPhone apps live on Apple's App Store</span></div>
+    <div><b>11</b><span>live websites and web apps</span></div>
+    <div><b>1</b><span>open-source project with a public demo</span></div>
+    <div><b>3+ yrs</b><span>statewide operations and communications</span></div>
   </div>
 </header>
 
-<nav class="route" aria-label="Sections">
+<nav class="route" aria-label="Portfolio sections">
   <ol>
-    <li><a href="#work"><b>01</b>Featured work</a></li>
-    <li><a href="#more"><b>02</b>All projects</a></li>
-    <li><a href="#how"><b>03</b>How I work</a></li>
-    <li><a href="#experience"><b>04</b>Experience</a></li>
-    <li><a href="#contact"><b>05</b>Contact</a></li>
+    <li><a href="#work">Featured work</a></li>
+    <li><a href="#dominares">Dominares</a></li>
+    <li><a href="#experience">Reform</a></li>
+    <li><a href="#lab">Side projects</a></li>
+    <li><a href="#more">All projects</a></li>
+    <li><a href="#how">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
   </ol>
-  <span class="track"></span>
+  <span class="track" aria-hidden="true"></span>
 </nav>
 
 <main class="wrap">
 
-<section id="work">
+<section id="work" data-entry="left">
   <div class="head rv">
-    <span class="mono">01 / Featured work</span>
-    <h2>Four stops that show the range</h2>
-    <p>A consumer iPhone app, an AI product for businesses, a register for small shops, and a free tool for classrooms. Every picture is a real screen from the live product. Select one to enlarge it.</p>
+    <h2 tabindex="-1">Featured work</h2>
+    <p>Select any product screen to see it full size.</p>
   </div>
 
-  <article class="stop">
-    <div class="stage"><div class="tilt">
-      <img class="desk" data-zoom src="shots/i5-buddy-desktop.png" alt="I-5 Buddy running in a web browser">
-      <img class="phone" data-zoom src="shots/i5-buddy-store.jpg" alt="I-5 Buddy on iPhone, from its App Store page">
-    </div></div>
+  <article class="stop" data-entry="left">
+    <div class="stage" data-scroll-scene="left">
+      <div class="shot-plane">
+        <div class="tilt">
+          <img class="desk" data-zoom loading="lazy" src="shots/lina-desktop.png" alt="The Lina Systems website">
+          <img class="phone" data-zoom loading="lazy" src="shots/lina-phone.png" alt="Lina on a phone">
+        </div>
+      </div>
+    </div>
     <div class="rv">
       <span class="no">Stop 01</span>
+      <h3>Lina</h3>
+      <p class="meta">AI assistant / Phone + website chat / Subscriptions</p>
+      <p>An assistant that answers phone calls and website chats for small businesses, using information the business controls.</p>
+      <dl>
+        <dt>Why</dt><dd>Small businesses miss calls and messages when everyone is busy, and a missed call is often a lost customer.</dd>
+        <dt>My part</dt><dd>I built the phone and chat flows, the staff console, and Stripe subscriptions with AI coding tools. Staff can update what Lina knows or take over a chat. I also handle hosting and backups.</dd>
+      </dl>
+      <div class="links"><a class="lk" href="https://linasystems.org">linasystems.org<span>↗</span></a></div>
+    </div>
+  </article>
+
+  <article class="stop flip" data-entry="right">
+    <div class="stage left" data-scroll-scene="right">
+      <div class="shot-plane">
+        <div class="tilt">
+          <img class="desk" data-zoom loading="lazy" src="shots/i5-buddy-desktop.png" alt="I-5 Buddy running in a web browser">
+          <img class="phone" data-zoom loading="lazy" src="shots/i5-buddy-store.jpg" alt="I-5 Buddy on iPhone, from its App Store page">
+        </div>
+      </div>
+    </div>
+    <div class="rv">
+      <span class="no">Stop 02</span>
       <h3>I-5 Buddy</h3>
       <p class="meta">iPhone / Apple Watch / Web / GPS + voice</p>
       <p>A talking guide for the long drive on California's Interstate 5. It follows the trip by GPS and tells you about what you are passing: farm towns, rivers, history and where to stop.</p>
       <dl>
         <dt>Why</dt><dd>Hundreds of miles of I-5 look empty from the driver's seat, and nobody should be reading a phone at 70 mph.</dd>
-        <dt>My part</dt><dd>Designed and built the web app and the iPhone app with AI coding tools, chose a natural-sounding voice, wrote and fact-checked the stories against sources, added Spanish trip guides, and took it through Apple's review to the App Store.</dd>
+        <dt>My part</dt><dd>I coded the web and iPhone apps with AI coding tools, integrating GPS and voice. I wrote and checked the stories, added Spanish trip guides, and took the app through Apple review.</dd>
       </dl>
       <div class="links">
         <a class="lk" href="https://apps.apple.com/us/app/i-5-buddy-road-trip-guide/id6834991531">App Store<span>↗</span></a>
@@ -279,29 +426,15 @@ footer .small{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);
     </div>
   </article>
 
-  <article class="stop flip">
-    <div class="stage left"><div class="tilt">
-      <img class="desk" data-zoom src="shots/lina-desktop.png" alt="The Lina Systems website">
-      <img class="phone" data-zoom src="shots/lina-phone.png" alt="Lina on a phone">
-    </div></div>
-    <div class="rv">
-      <span class="no">Stop 02</span>
-      <h3>Lina</h3>
-      <p class="meta">AI assistant / Phone + website chat / Subscriptions</p>
-      <p>An assistant that answers phone calls and website chats for small businesses, using information the business controls.</p>
-      <dl>
-        <dt>Why</dt><dd>Small businesses miss calls and messages when everyone is busy, and a missed call is often a lost customer.</dd>
-        <dt>My part</dt><dd>Built the platform with AI coding tools: the phone and chat assistant, a console where staff update what Lina knows and take over a live chat, sign-up, Stripe subscriptions, setup guides, hosting and backups.</dd>
-      </dl>
-      <div class="links"><a class="lk" href="https://linasystems.org">linasystems.org<span>↗</span></a></div>
+  <article class="stop" data-entry="diagonal">
+    <div class="stage" data-scroll-scene="lift">
+      <div class="shot-plane">
+        <div class="tilt">
+          <img class="desk" data-zoom loading="lazy" src="shots/simple-pos-desktop.png" alt="The Dominares register in a browser">
+          <img class="phone" data-zoom loading="lazy" src="shots/simple-pos-phone.png" alt="The Dominares register on a phone">
+        </div>
+      </div>
     </div>
-  </article>
-
-  <article class="stop">
-    <div class="stage"><div class="tilt">
-      <img class="desk" data-zoom src="shots/simple-pos-desktop.png" alt="The Dominares register in a browser">
-      <img class="phone" data-zoom src="shots/simple-pos-phone.png" alt="The Dominares register on a phone">
-    </div></div>
     <div class="rv">
       <span class="no">Stop 03</span>
       <h3>Dominares POS</h3>
@@ -315,10 +448,14 @@ footer .small{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);
     </div>
   </article>
 
-  <article class="stop flip">
-    <div class="stage solo"><div class="tilt">
-      <img class="desk" data-zoom src="shots/copytrap-desktop.png" alt="The CopyTrap live demo: a quiz on the left, the teacher's panel on the right">
-    </div></div>
+  <article class="stop flip" data-entry="arc">
+    <div class="stage solo" data-scroll-scene="arc">
+      <div class="shot-plane">
+        <div class="tilt">
+          <img class="desk" data-zoom loading="lazy" src="shots/copytrap-desktop.png" alt="The CopyTrap live demo: a quiz on the left, the teacher's panel on the right">
+        </div>
+      </div>
+    </div>
     <div class="rv">
       <span class="no">Stop 04</span>
       <h3>CopyTrap</h3>
@@ -326,7 +463,7 @@ footer .small{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);
       <p>When a student copies a quiz question to paste into an AI chatbot, the paste is a look-alike question the teacher approved. The AI answers the wrong question, and the teacher sees who copied.</p>
       <dl>
         <dt>Why</dt><dd>Teachers cannot tell who is pasting quiz questions into AI, and "AI detectors" guess and accuse the wrong students.</dd>
-        <dt>My part</dt><dd>Came up with the idea, then led the build: the quiz page, the teacher's dashboard, a Chrome extension for Canvas quizzes, tests in a real browser, and a plain list of what it cannot do. Released it free on GitHub with a demo anyone can try.</dd>
+        <dt>My part</dt><dd>I built the quiz, teacher dashboard and Chrome extension with AI coding tools. I tested the workflow in a browser and published the Python and JavaScript source with a live demo.</dd>
       </dl>
       <div class="links">
         <a class="lk" href="https://copytrap.dominares.org">Live demo<span>↗</span></a>
@@ -336,13 +473,89 @@ footer .small{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);
   </article>
 </section>
 
-<section id="more" style="padding-top:30px">
+<section id="dominares" data-entry="arc">
   <div class="head rv">
-    <span class="mono">02 / All projects</span>
-    <h2>Everything else on the road</h2>
-    <p>Each link opens the real thing. Use the buttons to narrow the list.</p>
+    <span class="mono">Founder · Since 2026</span>
+    <h2 tabindex="-1">Dominares</h2>
+    <p>I founded Dominares in 2026. I code and ship iPhone and web apps, and I run the hosting, billing and support that keep them usable.</p>
   </div>
-  <div class="chips rv" role="group" aria-label="Filter projects">
+  <div class="brand-stage" data-scroll-scene="diagonal">
+    <figure class="rv" data-entry="right">
+      <img data-zoom loading="lazy" src="shots/dominares-desktop.png" alt="Dominares store in a desktop browser">
+    </figure>
+    <div class="rv" data-entry="left">
+      <h3>The store</h3>
+      <p>I built the storefront for my software tools. It uses Stripe for checkout and delivers purchases automatically.</p>
+      <div class="links"><a class="lk" href="https://dominares.org">Visit Dominares<span>↗</span></a><a class="lk" href="#work">Explore the products<span>↓</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" data-entry="lift">
+  <div class="head rv">
+    <span class="mono">Statewide operations · Public communications</span>
+    <h2 tabindex="-1">Reform California</h2>
+  </div>
+  <div class="job rv">
+    <p class="mono" style="margin:6px 0 0">May 2023 – September 2026<br>Promoted from Field Manager</p>
+    <div>
+      <h3>Senior Political Director</h3>
+      <ul>
+        <li>Managed public inquiries by email, phone and text, and trained the staff who answered them.</li>
+        <li>Set field targets for regional directors across California.</li>
+        <li>Managed coastal field operations and helped organize the statewide Barbeque, Beer &amp; Ballots tour.</li>
+        <li>Managed candidate endorsements and wrote procedures for volunteer intake and canvassing.</li>
+      </ul>
+    </div>
+  </div>
+  <article class="case rv">
+    <div>
+      <p class="mono">Reform California · 2026</p>
+      <h3>Staff inbox and public chatbot</h3>
+      <p>I built a public chatbot and a shared inbox for the staff answering constituents. Staff approved draft replies before they went out through Outlook or text messaging.</p>
+    </div>
+    <ol class="flow" aria-label="Staff inbox workflow">
+      <li>Public inquiry</li>
+      <li>Shared inbox</li>
+      <li>Staff reviews reply</li>
+      <li>Outlook or text</li>
+    </ol>
+  </article>
+  <div class="job rv">
+    <p class="mono" style="margin:6px 0 0">Vice Chair since August 2026<br>Member since November 2024</p>
+    <div>
+      <h3>San Diego Republican Central Committee</h3>
+      <p class="role">District 3 Caucus Vice Chair</p>
+      <ul><li>Organize district events, prepare agendas and minutes, and write reports for the Executive Committee.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="lab" data-entry="diagonal">
+  <div class="head rv">
+    <h2 tabindex="-1">Side projects</h2>
+  </div>
+  <div class="side-projects">
+    <article class="rv" data-entry="left">
+      <p class="mono">Flipper Zero · iPhone · Mac</p>
+      <h3>Tunk1 and Pocket Deck</h3>
+      <ol class="relay-path" aria-label="Pocket Deck connection"><li>Flipper Zero</li><li>iPhone</li><li>Mac</li></ol>
+      <p>I worked on turning my Flipper Zero into a pager for iPhone notifications. With Pocket Deck, I can launch Mac shortcuts like opening my apps or checking what needs my attention from the handheld.</p>
+    </article>
+    <article class="rv" data-entry="arc">
+      <p class="mono">Brand design · Print and social</p>
+      <h3>Ese the Runt</h3>
+      <p>I made a brand for my black kitten Ese. His cards, stickers and social posts feature the same details I see in person: yellow eyes, a bronze bell and one little fang.</p>
+      <div class="links"><a class="lk" href="https://www.instagram.com/esetherunt/">Ese on Instagram<span>↗</span></a></div>
+    </article>
+  </div>
+</section>
+
+<section id="more" data-entry="arc">
+  <div class="head rv">
+    <h2 tabindex="-1">Project index</h2>
+  </div>
+  <div class="chips rv" hidden role="group" aria-label="Filter projects">
     <button class="chip" data-f="all" aria-pressed="true">All</button>
     <button class="chip" data-f="iphone" aria-pressed="false">iPhone</button>
     <button class="chip" data-f="web" aria-pressed="false">Web</button>
@@ -352,56 +565,56 @@ footer .small{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);
   <div class="grid">
 
     <div class="tile rv" data-cat="iphone web">
-      <div class="pic"><img data-zoom src="shots/vegas-buddy-desktop.png" alt="Vegas Buddy"></div>
+      <div class="pic"><img data-zoom loading="lazy" src="shots/vegas-buddy-desktop.png" alt="Vegas Buddy"></div>
       <div class="t"><p class="meta">iPhone / Web</p><h3>Vegas Buddy</h3>
         <p>A talking guide for the I-15 drive from San Diego and Los Angeles to Las Vegas. Every landmark story, road stretch and trivia question was checked against sources.</p>
         <div class="links"><a class="lk" href="https://apps.apple.com/us/app/vegas-buddy-i-15-road-guide/id6841833735">App Store<span>↗</span></a><a class="lk" href="https://vegas.dominares.org">Web app<span>↗</span></a></div></div>
     </div>
 
     <div class="tile rv" style="--d:.08s" data-cat="iphone web">
-      <div class="pic"><img data-zoom src="shots/map-room-desktop.png" alt="Map Room"></div>
+      <div class="pic"><img data-zoom loading="lazy" src="shots/map-room-desktop.png" alt="Map Room"></div>
       <div class="t"><p class="meta">iPhone / Web / Public data</p><h3>Map Room</h3>
         <p>Finds the public maps for a place (zoning, parcels, flood zones and more) by asking public map services what they hold, and puts them in one list.</p>
         <div class="links"><a class="lk" href="https://apps.apple.com/us/app/map-room-public-maps/id6841803378">App Store<span>↗</span></a><a class="lk" href="https://sugplu.github.io/map-room/">Web app<span>↗</span></a></div></div>
     </div>
 
     <div class="tile rv" style="--d:.16s" data-cat="iphone web business">
-      <div class="pic"><img data-zoom src="shots/invoicer-desktop.png" alt="Invoicer"></div>
+      <div class="pic"><img data-zoom loading="lazy" src="shots/invoicer-desktop.png" alt="Invoicer"></div>
       <div class="t"><p class="meta">iPhone / Web / Business</p><h3>Invoicer</h3>
         <p>The invoice book for route sellers. Scan a barcode and the product lands on the invoice. Handles returns, store prices, signatures and statements. Built for a real candy route.</p>
         <div class="links"><a class="lk" href="https://apps.apple.com/us/app/invoicer-route-sales-invoices/id6836929335">App Store<span>↗</span></a><a class="lk" href="https://invoices.dominares.org">Web app<span>↗</span></a></div></div>
     </div>
 
     <div class="tile rv" data-cat="iphone web">
-      <div class="pic"><img data-zoom src="shots/viralcut-desktop.png" alt="Viralcut"></div>
+      <div class="pic"><img data-zoom loading="lazy" src="shots/viralcut-desktop.png" alt="Viralcut"></div>
       <div class="t"><p class="meta">iPhone / Web / Video</p><h3>Viralcut</h3>
         <p>Turns photos and clips into a vertical video cut to a trending format. The video is made on the phone, so the clips never leave it.</p>
         <div class="links"><a class="lk" href="https://apps.apple.com/us/app/viralcut-trend-video-maker/id6836944783">App Store<span>↗</span></a><a class="lk" href="https://viral.dominares.org">Web app<span>↗</span></a></div></div>
     </div>
 
     <div class="tile rv" style="--d:.08s" data-cat="iphone">
-      <div class="pic tall"><img data-zoom src="shots/email-filter-store.jpg" alt="EmA.i.l Filter"></div>
+      <div class="pic tall"><img data-zoom loading="lazy" src="shots/email-filter-store.jpg" alt="EmA.i.l Filter"></div>
       <div class="t"><p class="meta">iPhone / Email</p><h3>EmA.i.l Filter</h3>
         <p>Keeps the boss's direct asks at the top of your mail and moves the FYIs and forwards out of the way.</p>
         <div class="links"><a class="lk" href="https://apps.apple.com/us/app/ema-i-l-filter/id6843830502">App Store<span>↗</span></a></div></div>
     </div>
 
     <div class="tile rv" style="--d:.16s" data-cat="iphone">
-      <div class="pic"><img data-zoom src="shots/private-search-desktop.png" alt="Dominares Private Search"></div>
+      <div class="pic"><img data-zoom loading="lazy" src="shots/private-search-desktop.png" alt="Dominares Private Search"></div>
       <div class="t"><p class="meta">iPhone · in Apple review / Privacy</p><h3>Private Search</h3>
         <p>An iPhone app for web search that keeps no record of what you look for: no account, no ads, no trackers. Its site explains how it works.</p>
         <div class="links"><a class="lk" href="https://search.dominares.org">search.dominares.org<span>↗</span></a></div></div>
     </div>
 
     <div class="tile rv" data-cat="web ai">
-      <div class="pic"><img data-zoom src="shots/domi-desktop.png" alt="Domi"></div>
+      <div class="pic"><img data-zoom loading="lazy" src="shots/domi-desktop.png" alt="Domi"></div>
       <div class="t"><p class="meta">Web / AI helper</p><h3>Domi</h3>
         <p>A public AI helper that searches the web before it answers and runs on open models.</p>
         <div class="links"><a class="lk" href="https://domi.dominares.org">domi.dominares.org<span>↗</span></a></div></div>
     </div>
 
     <div class="tile rv" style="--d:.08s" data-cat="web business">
-      <div class="pic"><img data-zoom src="shots/dominares-desktop.png" alt="The Dominares store"></div>
+      <div class="pic"><img data-zoom loading="lazy" src="shots/dominares-desktop.png" alt="The Dominares store"></div>
       <div class="t"><p class="meta">Online store / Stripe</p><h3>Dominares store</h3>
         <p>The company site and store for small software tools. Checkout runs on Stripe and each purchase is delivered automatically.</p>
         <div class="links"><a class="lk" href="https://dominares.org">dominares.org<span>↗</span></a></div></div>
@@ -417,48 +630,23 @@ footer .small{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);
   </div>
 </section>
 
-<section id="how">
-  <div class="head rv"><span class="mono">03 / How I work</span></div>
-  <p class="say" id="say">I am not a classically trained engineer, and I say so. I direct AI coding tools the way I directed field teams: clear goals, checks, and nothing ships on trust.</p>
+<section id="how" data-entry="right">
+  <div class="head rv"><h2 tabindex="-1">How I work</h2></div>
+  <p class="say" id="say">I write, review and debug code. I use Claude Code and Codex throughout the build, then test the result myself.</p>
   <ol class="rows">
-    <li class="rv"><span class="mono">A</span><h3>Built with AI coding tools</h3><p>I plan the product, direct tools such as Claude Code and Codex to write the code, and review what comes back on a real screen before it goes out.</p></li>
-    <li class="rv"><span class="mono">B</span><h3>Checked before it ships</h3><p>Automated tests, real-browser checks, and facts checked against sources. Vegas Buddy's 149 landmark stories were all reviewed before release.</p></li>
-    <li class="rv"><span class="mono">C</span><h3>Finished, not just started</h3><p>I take things the whole way: Apple review, store pages, privacy pages, billing, customer setup guides, hosting and backups.</p></li>
+    <li class="rv"><span class="mono">Code</span><h3>Languages and platforms</h3><p>I use Swift for Apple platform features, JavaScript and HTML/CSS for web interfaces, and Python for tools like CopyTrap.</p></li>
+    <li class="rv"><span class="mono">Test</span><h3>Checked before it ships</h3><p>Automated tests, real-browser checks, and facts checked against sources. Vegas Buddy's 149 landmark stories were all reviewed before release.</p></li>
+    <li class="rv"><span class="mono">Ship</span><h3>From build to release</h3><p>I take things the whole way: Apple review, store pages, privacy pages, billing, customer setup guides, hosting and backups.</p></li>
   </ol>
 </section>
 
-<section id="experience">
-  <div class="head rv">
-    <span class="mono">04 / Experience</span>
-    <h2>The work before the software, and alongside it</h2>
-  </div>
-  <div class="job rv">
-    <p class="mono" style="margin:6px 0 0">May 2023 – September 2026<br>Promoted from Field Manager</p>
-    <div>
-      <h3>Reform California</h3>
-      <p class="role">Senior Political Director</p>
-      <ul>
-        <li>Managed public inquiries by email, phone and text, and trained the staff who answered them.</li>
-        <li>Set field targets for regional directors across California.</li>
-        <li>Managed coastal field operations and helped organize the statewide Barbeque, Beer &amp; Ballots tour.</li>
-        <li>Managed candidate endorsements and wrote procedures for volunteer intake and canvassing.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="job rv">
-    <p class="mono" style="margin:6px 0 0">Vice Chair since August 2026<br>Member since November 2024</p>
-    <div>
-      <h3>San Diego Republican Central Committee</h3>
-      <p class="role">District 3 Caucus Vice Chair</p>
-      <ul><li>Organize district events, prepare agendas and minutes, and write reports for the Executive Committee.</li></ul>
-    </div>
-  </div>
-</section>
+
 
 </main>
 
-<footer id="contact" class="wrap">
-  <span class="mono rv">05 / Contact · San Diego, California</span><br>
+<footer id="contact" class="wrap" data-entry="lift">
+  <h2 class="rv" tabindex="-1">Contact</h2>
+  <p class="mono">San Diego, California</p>
   <a class="mail rv" href="mailto:josephlinares02@gmail.com">josephlinares02@gmail.com</a>
   <div class="links rv">
     <a class="lk" href="resume.pdf">Résumé (PDF)<span>↗</span></a>
@@ -466,94 +654,358 @@ footer .small{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);
     <a class="lk" href="https://github.com/sugplu">GitHub<span>↗</span></a>
     <a class="lk" href="https://dominares.org">dominares.org<span>↗</span></a>
   </div>
-  <p class="mono small"><span>Every link on this page was checked on December 11, 2026.</span><span>Joseph Linares</span></p>
+  <p class="mono small"><span>Joseph Linares</span><a href="#top">Back to top ↑</a></p>
 </footer>
 
-<div id="viewer" hidden role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+<dialog id="viewer" aria-label="Enlarged screenshot">
   <button type="button" id="shut">Close</button>
   <img id="big" alt="">
-</div>
+</dialog>
 
 <script>
-(function(){
-  var root=document.documentElement, $=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
-  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var morph=function(fn){ if(document.startViewTransition&&!calm){return document.startViewTransition(fn).finished.catch(function(){})} fn(); return Promise.resolve() };
+(() => {
+  const root = document.documentElement;
+  const all = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const route = document.querySelector('.route');
+  const track = route.querySelector('.track');
+  const chapters = all('a', route).map(link => ({
+    link,
+    section: document.querySelector(link.hash)
+  }));
+  const viewer = document.querySelector('#viewer');
+  const big = document.querySelector('#big');
+  const closeButton = document.querySelector('#shut');
+  let currentTransition;
+  let selectedImage;
 
-  // name: letters rise one by one
-  var n=0; $('.hero h1 .ln').forEach(function(l){
-    var t=l.textContent; l.textContent='';
-    t.split('').forEach(function(c){var s=document.createElement('span');s.className='ch';s.style.setProperty('--i',n++);s.textContent=c;l.appendChild(s)});
-  });
-
-  // local time in San Diego
-  var clock=document.getElementById('clock');
-  function tick(){try{clock.textContent=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hour:'numeric',minute:'2-digit'}).format(new Date())+' local'}catch(e){}}
-  tick(); setInterval(tick,20000);
-
-  // reveal on scroll
-  var items=$('.rv,.stage');
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
-    items.forEach(function(el){io.observe(el)});
-    var links=$('nav.route a'), spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
-    $('main section,footer').forEach(function(s){spy.observe(s)});
-  } else { items.forEach(function(el){el.classList.add('in')}) }
-
-  // route progress + sentence that lights up word by word
-  var say=document.getElementById('say'), words=[];
-  say.innerHTML=say.textContent.trim().split(/\s+/).map(function(w){return '<span class="w">'+w+'</span>'}).join(' ');
-  words=$('.w',say);
-  var queued=false;
-  function frame(){
-    queued=false;
-    var max=root.scrollHeight-innerHeight; root.style.setProperty('--p',max>0?Math.min(1,scrollY/max):0);
-    var r=say.getBoundingClientRect(), k=(innerHeight*.9-r.top)/(innerHeight*.55+r.height), lit=Math.round(Math.max(0,Math.min(1,k))*words.length);
-    words.forEach(function(w,i){w.classList.toggle('lit',i<lit)});
+  function morph(change, cleanup = () => {}) {
+    currentTransition?.skipTransition();
+    if (reduceMotion.matches || !document.startViewTransition) {
+      change();
+      cleanup();
+      return;
+    }
+    const transition = document.startViewTransition(change);
+    currentTransition = transition;
+    transition.finished.then(finish, finish);
+    function finish() {
+      if (currentTransition === transition) currentTransition = null;
+      cleanup();
+    }
   }
-  addEventListener('scroll',function(){if(!queued){queued=true;requestAnimationFrame(frame)}},{passive:true});
-  addEventListener('resize',frame); frame();
 
-  // pointer: ambient glow, card spotlight, tilting screens
-  if(matchMedia('(hover:hover)').matches&&!calm){
-    addEventListener('pointermove',function(e){root.style.setProperty('--gx',e.clientX+'px');root.style.setProperty('--gy',e.clientY+'px')},{passive:true});
-    $('.tile').forEach(function(t){t.addEventListener('pointermove',function(e){var r=t.getBoundingClientRect();t.style.setProperty('--tx',(e.clientX-r.left)+'px');t.style.setProperty('--ty',(e.clientY-r.top)+'px')})});
-    $('.stage').forEach(function(s){
-      s.addEventListener('pointermove',function(e){var r=s.getBoundingClientRect();s.classList.add('live');
-        s.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5)*2);s.style.setProperty('--my',((e.clientY-r.top)/r.height-.5)*2)});
-      s.addEventListener('pointerleave',function(){s.classList.remove('live');s.style.setProperty('--mx',0);s.style.setProperty('--my',0)});
+  // Animate letters inside whole words so the headline can wrap naturally.
+  let letterIndex = 0;
+  for (const line of all('.hero h1 .ln')) {
+    const words = line.textContent.trim().split(/\s+/).map(word => {
+      const span = document.createElement('span');
+      span.className = 'word';
+      for (const character of word) {
+        const letter = document.createElement('span');
+        letter.className = 'ch';
+        letter.style.setProperty('--i', letterIndex++);
+        letter.textContent = character;
+        span.append(letter);
+      }
+      return span;
+    });
+    line.replaceChildren(...words.flatMap((word, index) => index ? [' ', word] : [word]));
+  }
+
+  const timeFormat = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Los_Angeles', hour: 'numeric', minute: '2-digit'
+  });
+  const clock = document.querySelector('#clock');
+  function tick() { clock.textContent = timeFormat.format(new Date()) + ' local'; }
+  tick();
+  setInterval(tick, 20000);
+
+  function reveal(element) {
+    element.classList.remove('pending');
+    element.classList.add('in');
+  }
+  if ('IntersectionObserver' in window && !reduceMotion.matches) {
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        reveal(target);
+        observer.unobserve(target);
+      }
+    }, { rootMargin: '0px 0px -5% 0px' });
+    for (const element of all('.rv,.stage')) {
+      if (element.getBoundingClientRect().top > innerHeight) {
+        element.classList.add('pending');
+        observer.observe(element);
+      }
+    }
+  }
+
+  const say = document.querySelector('#say');
+  const sentence = say.textContent.trim();
+  const spoken = document.createElement('span');
+  spoken.className = 'sr-only';
+  spoken.textContent = sentence;
+  const words = sentence.split(/\s+/).map(word => {
+    const span = document.createElement('span');
+    span.className = 'w';
+    span.setAttribute('aria-hidden', 'true');
+    span.textContent = word;
+    return span;
+  });
+  say.replaceChildren(spoken, ...words.flatMap((word, index) => index ? [' ', word] : [word]));
+
+  let activeChapter;
+  let litCount = -1;
+  let frame = 0;
+  function updateRoute() {
+    frame = 0;
+    const max = root.scrollHeight - innerHeight;
+    track.style.setProperty('--p', max > 0 ? Math.max(0, Math.min(1, scrollY / max)) : 0);
+    const routeTop = route.getBoundingClientRect().bottom;
+    const marker = Math.max(110, Math.min(routeTop + 145, innerHeight * .38));
+    let active;
+    for (const chapter of chapters) {
+      if (chapter.section.getBoundingClientRect().top <= marker) active = chapter;
+    }
+    if (max > 0 && scrollY >= max - 2) active = chapters.at(-1);
+    if (active !== activeChapter) {
+      activeChapter?.link.removeAttribute('aria-current');
+      activeChapter = active;
+      if (active) {
+        active.link.setAttribute('aria-current', 'location');
+        const list = active.link.closest('ol');
+        const linkRect = active.link.getBoundingClientRect();
+        const listRect = list.getBoundingClientRect();
+        if (linkRect.left < listRect.left || linkRect.right > listRect.right) {
+          list.scrollLeft += linkRect.left - listRect.left - (listRect.width - linkRect.width) / 2;
+        }
+      }
+    }
+    const rect = say.getBoundingClientRect();
+    const progress = (innerHeight * .92 - rect.top) / (innerHeight * .55 + rect.height);
+    const visibleWords = Math.round(Math.max(0, Math.min(1, progress)) * words.length);
+    if (visibleWords !== litCount) {
+      words.forEach((word, index) => word.classList.toggle('lit', index < visibleWords));
+      litCount = visibleWords;
+    }
+    updateMotion();
+  }
+  function queueRoute() {
+    if (!frame) frame = requestAnimationFrame(updateRoute);
+  }
+  // Move the product planes with the scroll position. Each plane has its own path.
+  const paths = {
+    left: [-96, 36, -8],
+    right: [104, 28, 8],
+    lift: [0, 112, 4],
+    diagonal: [83, 78, -9],
+    arc: [68, 48, 15]
+  };
+  const motionScenes = all('[data-scroll-scene]');
+  const flow = document.querySelector('.flow');
+  const flowSteps = all('li', flow);
+  let flowStep = -1;
+  const limit = (value, min, max) => Math.max(min, Math.min(max, value));
+  const motionProperties = ['--scene-x', '--scene-y', '--scene-roll', '--scene-scale', '--depth'];
+
+  function updateMotion() {
+    if (reduceMotion.matches) return;
+
+    // Measure the untransformed containers together before writing any values.
+    const bounds = motionScenes.map(element => element.getBoundingClientRect());
+    const flowBounds = flow.getBoundingClientRect();
+    const screenFactor = innerWidth <= 650 ? .46 : 1;
+    for (let index = 0; index < motionScenes.length; index++) {
+      const scene = motionScenes[index];
+      const rect = bounds[index];
+      if (rect.bottom < -100 || rect.top > innerHeight + 100) continue;
+      const kind = scene.dataset.scrollScene;
+      const [x, y, roll] = paths[kind];
+      const progress = limit((rect.top + rect.height / 2 - innerHeight / 2) / (innerHeight * .55), -1, 1);
+      const curve = kind === 'arc' ? progress * progress : progress;
+      const distance = Math.sin(progress * Math.PI / 2) * screenFactor;
+
+      scene.style.setProperty('--scene-x', (x * distance).toFixed(2) + 'px');
+      scene.style.setProperty('--scene-y', (y * curve * screenFactor).toFixed(2) + 'px');
+      scene.style.setProperty('--scene-roll', (roll * distance).toFixed(2) + 'deg');
+      scene.style.setProperty('--scene-scale', (1 - Math.abs(distance) * .12).toFixed(3));
+      scene.style.setProperty('--depth', (-distance).toFixed(3));
+    }
+
+    const flowProgress = limit((innerHeight * .84 - flowBounds.top) / (flowBounds.height + innerHeight * .16), 0, 1);
+    flow.style.setProperty('--flow-progress', flowProgress.toFixed(3));
+    const nextStep = flowProgress > 0 ? Math.min(flowSteps.length - 1, Math.floor(flowProgress * flowSteps.length)) : -1;
+    if (nextStep !== flowStep) {
+      flowSteps[flowStep]?.classList.remove('flow-active');
+      flowStep = nextStep;
+      flowSteps[flowStep]?.classList.add('flow-active');
+    }
+  }
+
+  reduceMotion.addEventListener('change', () => {
+    if (reduceMotion.matches) {
+      for (const scene of motionScenes) {
+        motionProperties.forEach(property => scene.style.removeProperty(property));
+      }
+    }
+    queueRoute();
+  });
+  addEventListener('scroll', queueRoute, { passive: true });
+  addEventListener('resize', queueRoute);
+  document.fonts?.ready.then(queueRoute);
+
+  let chapterJump = 0;
+  for (const link of all('a[href^="#"]')) {
+    if (link.classList.contains('skip')) continue;
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+          event.shiftKey || event.altKey) return;
+      const target = document.querySelector(link.hash);
+      if (!target) return;
+      event.preventDefault();
+      const jump = ++chapterJump;
+      const direction = target.dataset.entry || 'lift';
+      root.dataset.jump = direction;
+      const scene = getComputedStyle(target);
+      root.style.setProperty('--jump-arrival', scene.getPropertyValue('--arrival') || 'translateY(42px)');
+      root.style.setProperty('--jump-exit', scene.getPropertyValue('--exit') || 'translateY(-24px)');
+      morph(() => {
+        if (jump !== chapterJump) return;
+        if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+        // Reveal the heading immediately so the incoming snapshot shows the destination.
+        all('.pending', target).filter(element => element.closest('.head')).forEach(reveal);
+        target.scrollIntoView({ behavior: 'instant' });
+        target.querySelector('h2, .mark')?.focus({ preventScroll: true });
+        updateRoute();
+      }, () => {
+        if (jump !== chapterJump) return;
+        delete root.dataset.jump;
+        root.style.removeProperty('--jump-arrival');
+        root.style.removeProperty('--jump-exit');
+      });
     });
   }
 
-  // filter: tiles glide to their new places
-  var tiles=$('.tile'), chips=$('.chip');
-  tiles.forEach(function(t,i){t.style.viewTransitionName='tile-'+i});
-  chips.forEach(function(c){
-    var f=c.dataset.f, count=tiles.filter(function(t){return f==='all'||t.dataset.cat.split(' ').indexOf(f)>-1}).length;
-    c.insertAdjacentHTML('beforeend','<sup>'+count+'</sup>');
-    c.addEventListener('click',function(){morph(function(){
-      chips.forEach(function(x){x.setAttribute('aria-pressed',x===c)});
-      tiles.forEach(function(t){t.hidden=!(f==='all'||t.dataset.cat.split(' ').indexOf(f)>-1);t.classList.add('in')});
-    })});
-  });
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    for (const stage of all('.stage,.tile')) {
+      let pointerFrame = 0;
+      stage.addEventListener('pointermove', event => {
+        if (pointerFrame || reduceMotion.matches) return;
+        pointerFrame = requestAnimationFrame(() => {
+          pointerFrame = 0;
+          const rect = stage.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width;
+          const y = (event.clientY - rect.top) / rect.height;
+          stage.style.setProperty('--mx', x * 2 - 1);
+          stage.style.setProperty('--my', y * 2 - 1);
+          stage.style.setProperty('--tx', x * 100 + '%');
+          stage.style.setProperty('--ty', y * 100 + '%');
+        });
+      }, { passive: true });
+      stage.addEventListener('pointerleave', () => {
+        cancelAnimationFrame(pointerFrame);
+        pointerFrame = 0;
+        stage.style.removeProperty('--mx');
+        stage.style.removeProperty('--my');
+      });
+    }
+  }
 
-  // enlarge a screenshot: it grows out of its own frame
-  var viewer=document.getElementById('viewer'), big=document.getElementById('big'), shut=document.getElementById('shut'), from=null;
-  function open(img){
-    from=img; img.style.viewTransitionName='zoom';
-    morph(function(){img.style.viewTransitionName='';big.src=img.currentSrc||img.src;big.alt=img.alt;big.style.viewTransitionName='zoom';viewer.hidden=false}).then(function(){shut.focus()});
+  const trace = document.querySelector('.trace');
+  const traceButtons = all('[data-step]', trace);
+  const traceNote = trace.querySelector('.trace-note');
+  const traceLines = all('[data-trace]');
+  const stepNotes = {
+    rules: 'Skip questions with protection off or no alternate question.',
+    seed: 'Hash the quiz, question and student IDs into a repeatable value.',
+    choice: 'Use that value to choose the same decoy for the same student each time.'
+  };
+  function showTrace(step) {
+    traceButtons.forEach((button, index) => {
+      const active = button.dataset.step === step;
+      button.setAttribute('aria-pressed', active);
+      if (active) trace.style.setProperty('--step', index);
+    });
+    traceLines.forEach(line => line.classList.toggle('trace-active', line.dataset.trace === step));
+    traceNote.textContent = stepNotes[step];
   }
-  function close(){
-    if(viewer.hidden)return; var img=from;
-    morph(function(){viewer.hidden=true;big.style.viewTransitionName='';if(img)img.style.viewTransitionName='zoom'}).then(function(){if(img){img.style.viewTransitionName='';img.focus()}});
+  for (const button of traceButtons) {
+    button.addEventListener('click', () => showTrace(button.dataset.step));
   }
-  $('img[data-zoom]').forEach(function(img){
-    img.tabIndex=0; img.setAttribute('role','button'); img.setAttribute('aria-label','Enlarge: '+img.alt);
-    img.addEventListener('click',function(){open(img)});
-    img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(img)}});
+  showTrace('rules');
+  trace.hidden = false;
+
+  const tiles = all('.tile');
+  const filters = all('.chip');
+  const matches = (tile, filter) => filter === 'all' || tile.dataset.cat.split(' ').includes(filter);
+  tiles.forEach((tile, index) => { tile.style.viewTransitionName = 'tile-' + index; });
+  for (const filter of filters) {
+    const category = filter.dataset.f;
+    const count = document.createElement('sup');
+    count.textContent = tiles.filter(tile => matches(tile, category)).length;
+    filter.append(count);
+    filter.addEventListener('click', () => {
+      if (filter.getAttribute('aria-pressed') === 'true') return;
+      morph(() => {
+        filters.forEach(button => button.setAttribute('aria-pressed', button === filter));
+        tiles.forEach(tile => {
+          tile.hidden = !matches(tile, category);
+          if (!tile.hidden) reveal(tile);
+        });
+        queueRoute();
+      });
+    });
+  }
+  document.querySelector('.chips').hidden = false;
+
+  function openImage(image) {
+    if (selectedImage) return;
+    selectedImage = image;
+    image.style.viewTransitionName = 'zoom';
+    big.src = image.currentSrc || image.src;
+    big.alt = image.alt;
+    morph(() => {
+      image.style.viewTransitionName = '';
+      big.style.viewTransitionName = 'zoom';
+      viewer.showModal();
+      closeButton.focus({ preventScroll: true });
+    });
+  }
+
+  function closeImage() {
+    if (!viewer.open || !selectedImage) return;
+    const image = selectedImage;
+    morph(() => {
+      viewer.close();
+      big.style.viewTransitionName = '';
+      image.style.viewTransitionName = 'zoom';
+      image.focus({ preventScroll: true });
+    }, () => {
+      image.style.viewTransitionName = '';
+      selectedImage = null;
+    });
+  }
+
+  for (const image of all('img[data-zoom]')) {
+    image.tabIndex = 0;
+    image.setAttribute('role', 'button');
+    image.setAttribute('aria-label', 'Enlarge ' + image.alt);
+    image.addEventListener('click', () => openImage(image));
+    image.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openImage(image);
+      }
+    });
+  }
+  viewer.addEventListener('click', closeImage);
+  viewer.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeImage();
   });
-  viewer.addEventListener('click',close);
-  addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  root.classList.add('js');
+  updateRoute();
 })();
 </script>
 </body>
